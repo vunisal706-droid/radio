@@ -2,7 +2,7 @@
 // - El HTML se pide SIEMPRE primero a la red (así las actualizaciones llegan al móvil).
 // - Los iconos y el manifest se sirven desde caché.
 // - El audio nunca se cachea (es streaming en directo).
-const CACHE = 'vicradio-v5-b2610170859';
+const CACHE = 'vicradio-v6-b2701021300';
 const ASSETS = [
   './',
   './index.html',
@@ -31,6 +31,20 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
+
+  // «Compartir» un mp3 con VicRadio desde Gmail, WhatsApp o Archivos.
+  if (req.method === 'POST' && new URL(req.url).pathname.endsWith('/compartir')) {
+    e.respondWith((async () => {
+      let n = 0;
+      try {
+        const fd = await req.formData();
+        n = await guarda(fd.getAll('audio').filter((x) => x && x.size));
+      } catch (err) { n = -1; }
+      return Response.redirect('./?musica=1&nuevas=' + n, 303);
+    })());
+    return;
+  }
+
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
@@ -61,3 +75,28 @@ self.addEventListener('fetch', (e) => {
     caches.match(req).then((cached) => cached || fetch(req).catch(() => cached))
   );
 });
+
+// Misma base de datos que usa la página.
+function abre() {
+  return new Promise((ok, mal) => {
+    const r = indexedDB.open('vicradio', 1);
+    r.onupgradeneeded = () => {
+      r.result.createObjectStore('pistas', { keyPath: 'id', autoIncrement: true });
+      r.result.createObjectStore('audio', { keyPath: 'id' });
+    };
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => mal(r.error);
+  });
+}
+async function guarda(files) {
+  const db = await abre();
+  return new Promise((ok, mal) => {
+    const t = db.transaction(['pistas', 'audio'], 'readwrite');
+    files.forEach((f) => {
+      const p = { name: f.name || 'audio.mp3', title: '', artist: '', size: f.size, src: 'movil', leer: true, added: Date.now() };
+      t.objectStore('pistas').add(p).onsuccess = (ev) => t.objectStore('audio').put({ id: ev.target.result, blob: f });
+    });
+    t.oncomplete = () => { db.close(); ok(files.length); };
+    t.onerror = t.onabort = () => { db.close(); mal(t.error); };
+  });
+}

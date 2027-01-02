@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VicRadio</title>
-<meta name="description" content="Radio en directo: Radio Marca, Cadena SER Granada, COPE Granada, Canal Sur Radio y Onda Cero.">
+<meta name="description" content="Radio en directo y reproductor de tu música: Radio Marca, Cadena SER Granada, COPE Granada, Canal Sur Radio y Onda Cero.">
 <meta name="theme-color" content="#2f6bff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -98,6 +98,82 @@
   .hint{margin:26px 4px 0;font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
   .spin{animation:spin 1s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
+  /* Pestañas */
+  header .ht{flex:1;min-width:0}
+  .coche-btn{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:0;border-radius:14px;cursor:pointer;
+    background:var(--ink);color:#fff;font-family:inherit;font-weight:700;font-size:15px;line-height:1}
+  .coche-btn svg{width:22px;height:22px;fill:#fff}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e4eaf6;border-radius:16px;padding:5px;margin-bottom:18px}
+  .tabs button{min-height:48px;border:0;border-radius:12px;background:transparent;color:#45526e;font-family:inherit;font-weight:700;font-size:16px;line-height:1;cursor:pointer}
+  .tabs button[aria-selected=true]{background:#fff;color:var(--accent);box-shadow:0 2px 8px rgba(21,44,84,.14)}
+  button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  [hidden]{display:none !important}
+  /* Mi música */
+  .acc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .acc button,.b2{min-height:52px;padding:8px 12px;border-radius:14px;border:1.5px solid #c9d6f2;background:#fff;color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;line-height:1.2;cursor:pointer}
+  .acc .pri,.b2.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+  .aviso{margin:0 2px 12px;font-size:15px;line-height:1.45;color:#45526e}
+  .aviso:empty{display:none}
+  .filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .filt button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #d5def1;background:#fff;color:#45526e;font-family:inherit;font-weight:600;font-size:14px;line-height:1;cursor:pointer}
+  .filt button[aria-pressed=true]{background:#eaf0ff;border-color:var(--accent);color:#1d4fd1}
+  .pistas{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .pista{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+  .pista:last-child{border-bottom:0}
+  .pista .ir{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 4px 8px 14px;border:0;background:none;text-align:left;color:inherit;font:inherit;cursor:pointer}
+  .pista .n{flex:0 0 26px;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;text-align:center}
+  .pista b,.pista small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pista b{font-size:16px;font-weight:600}.pista small{font-size:13px;color:var(--muted);margin-top:2px}
+  .pista .tx{min-width:0;flex:1}
+  .pista.on{background:#eef3ff}.pista.on b{color:#1d4fd1}
+  .pista .del{flex:0 0 48px;height:48px;border:0;background:none;color:var(--muted);cursor:pointer;font-family:inherit;font-weight:700;font-size:13px;line-height:1}
+  .pista .del.seg{flex-basis:84px;color:#fff;background:var(--err);border-radius:10px;height:44px;margin-right:8px}
+  .pista .del svg{width:22px;height:22px;fill:currentColor;vertical-align:middle}
+  .vacio{padding:26px 20px;text-align:center;line-height:1.5;color:#45526e}
+  .vacio strong{display:block;font-size:18px;color:var(--ink);margin-bottom:6px}
+  /* Mandos nuevos del reproductor */
+  .sk{width:44px;height:48px;flex:0 0 auto;border:0;background:none;cursor:pointer;padding:0;color:var(--ink)}
+  .sk svg{width:28px;height:28px;fill:currentColor}
+  .player-inner{gap:8px}
+  .p-badge{overflow:hidden;background-size:cover !important;background-position:center !important}
+  .barra{display:flex;align-items:center;gap:10px;max-width:520px;margin:10px auto 0;font-size:13px;color:#45526e;font-variant-numeric:tabular-nums}
+  .barra input{flex:1;min-width:0;height:28px;accent-color:var(--accent)}
+  .modos{display:flex;gap:8px;max-width:520px;margin:6px auto 0}
+  .modos button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid #d5def1;background:#fff;color:#45526e;font-family:inherit;font-weight:600;font-size:14px;line-height:1;cursor:pointer}
+  .modos button[aria-pressed=true]{background:#eaf0ff;border-color:var(--accent);color:#1d4fd1}
+  body.mus .wrap{padding-bottom:290px}
+  /* Hoja de Gmail */
+  .hoja{position:fixed;inset:0;z-index:60;background:rgba(15,27,51,.5);display:flex;align-items:flex-end;justify-content:center}
+  .hoja>div{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));line-height:1.5}
+  .hoja h2{margin:0 0 8px;font-size:22px}.hoja ol{padding-left:22px;margin:10px 0}.hoja li{margin-bottom:10px}
+  .hoja input{width:100%;min-height:50px;border:1.5px solid #b9c7e4;border-radius:12px;padding:0 12px;font:inherit;font-size:16px}
+  .hoja label{display:block;font-weight:700;margin:14px 0 6px}
+  .hoja .fila{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.hoja .fila .b2{flex:1 1 160px}
+  /* Modo coche */
+  .coche{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;gap:2vh;
+    padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+    background:linear-gradient(160deg,#dbe8ff,#f6f9ff 45%,#e9e2ff);background-size:200% 200%;animation:cielo 24s ease-in-out infinite alternate}
+  @keyframes cielo{to{background-position:100% 100%}}
+  .c-top{display:flex;gap:10px}
+  .c-top button{flex:1;min-height:64px;border-radius:18px;border:2px solid #b9c7e4;background:#fff;color:var(--ink);font-family:inherit;font-weight:800;font-size:20px;line-height:1;cursor:pointer}
+  .c-top button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .c-info{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden}
+  .c-info h2{margin:0;font-size:clamp(30px,9vw,56px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+  .c-info p{margin:12px 0 0;font-size:clamp(18px,5vw,26px);color:#45526e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .c-av{height:12px;border-radius:6px;background:#c9d6f2;overflow:hidden}.c-av i{display:block;height:100%;width:0;background:var(--accent)}
+  .c-man{display:flex;align-items:center;justify-content:center;gap:4vw}
+  .c-man button{border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;width:26vw;height:26vw;max-width:130px;max-height:130px;background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+  .c-man button svg{width:55%;height:55%;fill:currentColor}
+  .c-man .gr{width:34vw;height:34vw;max-width:180px;max-height:180px;background:var(--accent);color:#fff}
+  .c-man button:active{transform:scale(.95)}
+  .c-sal{min-height:60px;border-radius:18px;border:0;background:transparent;color:#45526e;font-family:inherit;font-weight:700;font-size:18px;line-height:1;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+  @media (orientation:landscape) and (max-height:560px){
+    .coche{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto auto;column-gap:26px}
+    .c-top{grid-column:1/3}.c-top button{min-height:54px}
+    .c-info{grid-row:2;grid-column:1}.c-info h2{font-size:clamp(26px,5vw,44px);-webkit-line-clamp:2}
+    .c-man{grid-row:2/4;grid-column:2;gap:14px}.c-man button{width:24vh;height:24vh}.c-man .gr{width:34vh;height:34vh}
+    .c-av{grid-row:3;grid-column:1;align-self:center}.c-sal{grid-column:1/3;min-height:48px}
+  }
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
   }
@@ -107,13 +183,30 @@
 <div class="wrap">
   <header>
     <img class="logo" src="icon-192.png" alt="VicRadio" width="44" height="44">
-    <div>
+    <div class="ht">
       <h1>VicRadio</h1>
-      <p>Tus emisoras en directo</p>
+      <p>Tu radio y tu música</p>
     </div>
+    <button class="coche-btn" id="cocheBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 2 2v5h-2v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18H8v1.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V18H3v-5a2 2 0 0 1 2-2zm2.1 0h9.8l-1.2-3.6H8.3zM6.5 15.5a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zm11 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z"/></svg>Coche</button>
   </header>
 
-  <div class="list" id="list"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tRadio" aria-selected="true" aria-controls="list">Radio</button>
+    <button role="tab" id="tMus" aria-selected="false" aria-controls="musica">Mi música</button>
+  </div>
+
+  <div class="list" id="list" role="tabpanel" aria-labelledby="tRadio"></div>
+
+  <section id="musica" role="tabpanel" aria-labelledby="tMus" hidden>
+    <div class="acc">
+      <button class="pri" id="addBtn">Añadir del móvil</button>
+      <button id="gmBtn">Traer de Gmail</button>
+    </div>
+    <input type="file" id="file" multiple accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.flac" hidden>
+    <p class="aviso" id="aviso" role="status"></p>
+    <div class="filt" id="filt" hidden></div>
+    <div class="pistas" id="pistas"></div>
+  </section>
 
   <button class="install" id="installBtn">Instalar app en el móvil</button>
 
@@ -127,15 +220,31 @@
       <h3 id="pName">—</h3>
       <span><i class="dot" id="pDot"></i><span id="pState">Toca una emisora</span></span>
     </div>
+    <button class="sk" id="prevBtn" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
     <button class="play-btn" id="playBtn" aria-label="Reproducir o pausar">
       <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
     </button>
+    <button class="sk" id="nextBtn" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg></button>
   </div>
+  <div class="barra solo-mus" hidden><span id="tAct">0:00</span><input type="range" id="pos" min="0" max="1000" value="0" aria-label="Ir a otro punto de la canción"><span id="tDur">0:00</span></div>
+  <div class="modos solo-mus" hidden><button id="azar" aria-pressed="false">Mezclar</button><button id="rep" aria-pressed="false">Repetir esta</button></div>
   <div class="vol">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
     <label for="vol" class="sr-only" style="position:absolute;left:-9999px">Volumen</label>
     <input type="range" id="vol" min="0" max="1" step="0.01" value="0.9">
   </div>
+</div>
+
+<div class="coche" id="coche" role="dialog" aria-modal="true" aria-label="Modo coche" hidden>
+  <div class="c-top"><button id="cRadio">Radio</button><button id="cMus">Mi música</button></div>
+  <div class="c-info"><h2 id="cTit">Elige qué escuchar</h2><p id="cSub"></p></div>
+  <div class="c-av" id="cAv"><i></i></div>
+  <div class="c-man">
+    <button id="cPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+    <button id="cPlay" class="gr" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    <button id="cNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg></button>
+  </div>
+  <button class="c-sal" id="cSal">Salir del modo coche</button>
 </div>
 
 <audio id="audio" preload="none"></audio>
@@ -294,6 +403,7 @@ function setState(txt, kind){           // kind: live | wait | bad | off
 function setIcon(d, spinning){
   playIcon.querySelector('path').setAttribute('d', d);
   playIcon.classList.toggle('spin', !!spinning);
+  pintaCoche(d, spinning);
 }
 function markActive(paused){
   document.querySelectorAll('.station').forEach(el => {
@@ -307,10 +417,12 @@ function touchProgress(){ lastTime = audio.currentTime; lastMoveAt = Date.now();
 /* ---------- selección ---------- */
 function select(s){
   if(current && current.id===s.id){ wantPlay && !userPaused ? pauseByUser() : resume(); return; }
-  current = s;
+  guardaPos();
+  current = s; modoMusica(false); recuerda();
   urlIdx = 0; attempt = 0;
   pName.textContent = s.name;
   pBadge.textContent = s.abbr;
+  pBadge.style.backgroundImage = '';
   pBadge.style.background = `linear-gradient(135deg, ${s.color}, ${shade(s.color)})`;
   player.classList.add('show');
   updateMediaMeta(s);
@@ -329,6 +441,7 @@ function srcFor(url){
 /* Reconexión completa: recarga la fuente desde cero. */
 function connect(){
   if(!current) return;
+  if(current.pista){ tocaPista(current.pista, true); return; }
   clearTimeout(retryTimer);
   wantPlay = true; userPaused = false;
   const url = current.urls[urlIdx] || current.urls[0];
@@ -345,9 +458,9 @@ function connect(){
 function resume(){
   if(!current) return;
   wantPlay = true; userPaused = false;
-  startKeepAlive();
+  if(!current.pista) startKeepAlive();
   clearTimeout(retryTimer);
-  if(!audio.src){ connect(); return; }
+  if(!audio.getAttribute('src')){ connect(); return; }
   setIcon(ICON_LOAD, true);
   lastMoveAt = Date.now();
   audio.play().catch(() => connect());
@@ -357,7 +470,7 @@ function pauseByUser(){
   userPaused = true; wantPlay = false;
   clearTimeout(retryTimer);
   audio.pause();                 // se mantiene la fuente: reanudar es instantáneo
-  stopKeepAlive();
+  stopKeepAlive(); guardaPos();
   setState('En pausa', 'off');
   setIcon(ICON_PLAY, false);
   markActive(true);
@@ -365,7 +478,7 @@ function pauseByUser(){
 
 /* Reintento con espera creciente. Cambia de fuente tras varios fallos. */
 function scheduleRetry(){
-  if(!wantPlay || !current) return;
+  if(!wantPlay || !current || current.pista) return;
   clearTimeout(retryTimer);
   attempt++;
   if(attempt % 3 === 0 && current.urls.length > 1){
@@ -385,25 +498,31 @@ playBtn.addEventListener('click', () => {
 /* ---------- eventos del elemento audio ---------- */
 audio.addEventListener('playing', () => {
   attempt = 0; touchProgress();
-  setState('En directo · reproduciendo', 'live');
+  setState(current && current.pista ? textoPista() : 'En directo · reproduciendo', 'live');
   setIcon(ICON_PAUSE, false);
   markActive();
 });
 audio.addEventListener('timeupdate', touchProgress);
 audio.addEventListener('waiting', () => { if(wantPlay && !userPaused){ setState('Cargando…','wait'); setIcon(ICON_LOAD,true);} });
-audio.addEventListener('error',   () => { if(wantPlay && !userPaused) scheduleRetry(); });
-audio.addEventListener('ended',   () => { if(wantPlay && !userPaused) scheduleRetry(); });
+audio.addEventListener('error',   () => { if(current && current.pista){ pistaMala(); return; } if(wantPlay && !userPaused) scheduleRetry(); });
+audio.addEventListener('ended',   () => { if(current && current.pista){ finPista(); return; } if(wantPlay && !userPaused) scheduleRetry(); });
 audio.addEventListener('pause',   () => {
   // NO se reconecta aquí: una pausa del sistema (llamada, notificación,
   // audio de otra app) es casi siempre temporal. El vigilante decide.
   if(userPaused) return;
+  if(current && current.pista){
+    // Con una canción, si se apaga el coche o se corta el Bluetooth se queda
+    // en pausa: no debe ponerse a sonar sola por el altavoz del móvil.
+    if(audio.ended || cambiando) return;
+    userPaused = true; wantPlay = false; guardaPos(); setState('En pausa','off');
+  }
   setIcon(ICON_PLAY, false);
   markActive(true);
 });
 
 /* ---------- vigilante (mide tiempo real, no ticks) ---------- */
 setInterval(() => {
-  if(!current || !wantPlay || userPaused) return;
+  if(!current || current.pista || !wantPlay || userPaused) return;
   const idle = Date.now() - lastMoveAt;
 
   if(audio.paused){
@@ -416,11 +535,11 @@ setInterval(() => {
 }, 3000);
 
 /* ---------- red ---------- */
-window.addEventListener('online',  () => { if(wantPlay && !userPaused){ attempt = 0; connect(); } });
-window.addEventListener('offline', () => { if(wantPlay && !userPaused) setState('Sin internet · esperando red','bad'); });
+window.addEventListener('online',  () => { if(current && !current.pista && wantPlay && !userPaused){ attempt = 0; connect(); } });
+window.addEventListener('offline', () => { if(current && !current.pista && wantPlay && !userPaused) setState('Sin internet · esperando red','bad'); });
 document.addEventListener('visibilitychange', () => {
   // Al volver a primer plano sólo se reanuda si estaba parado. Nunca se corta.
-  if(document.visibilityState === 'visible' && wantPlay && !userPaused && audio.paused) resume();
+  if(document.visibilityState === 'visible' && current && !current.pista && wantPlay && !userPaused && audio.paused) resume();
 });
 
 /* ---------- volumen ---------- */
@@ -430,6 +549,8 @@ audio.volume = parseFloat(volEl.value);
 /* ---------- controles del sistema ---------- */
 function updateMediaMeta(s){
   if(!('mediaSession' in navigator) || !s) return;
+  if(s.pista){ metaPista(s.pista); return; }
+  try{ navigator.mediaSession.setPositionState(); }catch(e){}
   try{
     navigator.mediaSession.metadata = new MediaMetadata({
       title: s.name, artist: s.tag, album: 'VicRadio',
@@ -452,7 +573,400 @@ if('mediaSession' in navigator){
   navigator.mediaSession.setActionHandler('play',  () => resume());
   navigator.mediaSession.setActionHandler('pause', () => pauseByUser());
   navigator.mediaSession.setActionHandler('stop',  () => pauseByUser());
+  // Botones del volante, de la radio del coche y de los auriculares
+  navigator.mediaSession.setActionHandler('previoustrack', () => salta(-1));
+  navigator.mediaSession.setActionHandler('nexttrack',     () => salta(1));
+  try{ navigator.mediaSession.setActionHandler('seekto', d => { if(current && current.pista && d.seekTo!=null){ audio.currentTime = d.seekTo; posSesion(); } }); }catch(e){}
 }
+
+/* ===============================================================
+   MI MÚSICA
+   Los archivos se guardan dentro de la app (IndexedDB): suenan sin
+   internet y nunca salen del móvil.
+================================================================*/
+const $ = id => document.getElementById(id);
+const avisoEl = $('aviso'), pistasEl = $('pistas'), filtEl = $('filt'), posEl = $('pos');
+let PISTAS = [], filtro = 'todas', cola = [], urlPista = '', urlCara = '', cambiando = false, malas = 0, moviendo = false, pideId = 0;
+let azar = lee('azar') === '1', repite = false;
+
+function lee(k){ try{ return localStorage.getItem('vicradio-' + k); }catch(e){ return null; } }
+function pon(k, v){ try{ v == null ? localStorage.removeItem('vicradio-' + k) : localStorage.setItem('vicradio-' + k, v); }catch(e){} }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function mmss(s){ s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s/3600), m = Math.floor(s/60)%60, x = String(s%60).padStart(2,'0'); return h ? `${h}:${String(m).padStart(2,'0')}:${x}` : `${m}:${x}`; }
+function di(t){ avisoEl.textContent = t || ''; }
+
+/* ---------- almacén ---------- */
+let dbP = null;
+function db(){
+  return dbP = dbP || new Promise((ok, mal) => {
+    const r = indexedDB.open('vicradio', 1);
+    r.onupgradeneeded = () => {
+      r.result.createObjectStore('pistas', {keyPath:'id', autoIncrement:true});
+      r.result.createObjectStore('audio', {keyPath:'id'});
+    };
+    r.onsuccess = () => ok(r.result); r.onerror = () => { dbP = null; mal(r.error); };
+  });
+}
+async function tx(modo, f){
+  const d = await db();
+  return new Promise((ok, mal) => {
+    const t = d.transaction(['pistas','audio'], modo); let out;
+    const q = f(t.objectStore('pistas'), t.objectStore('audio'));
+    if(q) q.onsuccess = () => out = q.result;
+    t.oncomplete = () => ok(out); t.onerror = t.onabort = () => mal(t.error);
+  });
+}
+const orden = new Intl.Collator('es', {numeric:true, sensitivity:'base'});
+async function carga(){
+  try{ PISTAS = await tx('readonly', p => p.getAll()) || []; }
+  catch(e){ PISTAS = []; di('Este navegador no deja guardar música. Abre VicRadio en Chrome, sin modo incógnito.'); }
+  // Las que llegan con «Compartir» aún no tienen título
+  for(const p of PISTAS.filter(x => x.leer)){
+    try{ const a = await tx('readonly', (_, s) => s.get(p.id)); Object.assign(p, await etiquetas(a.blob, p.name)); }catch(e){ p.title = limpio(p.name); }
+    delete p.leer; await tx('readwrite', s => s.put(p));
+  }
+  PISTAS.sort((a, b) => orden.compare(a.name, b.name));
+  pinta();
+}
+
+/* ---------- título, autor y carátula (etiquetas ID3) ---------- */
+function limpio(n){ return n.replace(/\.[a-z0-9]{2,4}$/i,'').replace(/_/g,' ').trim() || 'Sin título'; }
+async function etiquetas(blob, name){
+  const r = {title: limpio(name), artist: '', cover: null};
+  try{
+    const c = new Uint8Array(await blob.slice(0, 10).arrayBuffer());
+    if(c[0] !== 73 || c[1] !== 68 || c[2] !== 51 || c[3] < 3) return r;
+    const s7 = (b, o) => (b[o]&127)<<21 | (b[o+1]&127)<<14 | (b[o+2]&127)<<7 | (b[o+3]&127);
+    const b = new Uint8Array(await blob.slice(10, 10 + Math.min(s7(c, 6), 6e6)).arrayBuffer());
+    const txt = (e, u) => new TextDecoder(e === 0 ? 'windows-1252' : e === 3 ? 'utf-8' : e === 2 ? 'utf-16be' : (u[0] === 254 ? 'utf-16be' : 'utf-16le')).decode(u).replace(/^\uFEFF/,'').split('\0')[0].trim();
+    let o = 0;
+    if(c[5] & 64) o = c[3] === 4 ? s7(b, 0) : 4 + ((b[0]<<24 | b[1]<<16 | b[2]<<8 | b[3]) >>> 0);
+    while(o + 10 < b.length && b[o]){
+      const id = String.fromCharCode(b[o], b[o+1], b[o+2], b[o+3]);
+      const n = c[3] === 4 ? s7(b, o+4) : (b[o+4]<<24 | b[o+5]<<16 | b[o+6]<<8 | b[o+7]) >>> 0;
+      const d = b.subarray(o+10, o+10+n); if(!n || d.length < n) break;
+      if(id === 'TIT2') r.title = txt(d[0], d.subarray(1)) || r.title;
+      if(id === 'TPE1') r.artist = txt(d[0], d.subarray(1));
+      if(id === 'APIC' && !r.cover && n < 2e6){
+        let i = 1; while(d[i]) i++;
+        const mime = String.fromCharCode(...d.subarray(1, i)); i += 2;
+        if(d[0] === 1 || d[0] === 2){ while(i < n && (d[i] || d[i+1])) i += 2; i += 2; } else { while(i < n && d[i]) i++; i++; }
+        r.cover = new Blob([d.slice(i)], {type: mime.includes('/') ? mime : 'image/jpeg'});
+      }
+      o += 10 + n;
+    }
+  }catch(e){}
+  return r;
+}
+
+/* ---------- añadir ---------- */
+const ESAUDIO = /\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)$/i;
+async function anade(files, src, gid){
+  const buenas = [...files].filter(f => (f.type || '').startsWith('audio/') || ESAUDIO.test(f.name));
+  let n = 0, rep = 0;
+  if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+  for(const f of buenas){
+    if(PISTAS.some(p => p.name === f.name && p.size === f.size)){ rep++; continue; }
+    if(src === 'movil') di(`Guardando ${n + rep + 1} de ${buenas.length}…`);
+    const p = Object.assign({name: f.name, size: f.size, src, added: Date.now()}, await etiquetas(f, f.name));
+    if(gid) p.gid = gid;
+    // Se copia entero antes de guardar: si el archivo viene de Drive, así ya no depende de él.
+    const copia = new Blob([await f.arrayBuffer()], {type: f.type || 'audio/mpeg'});
+    p.id = await tx('readwrite', (ps, as) => { const q = ps.add(p); q.addEventListener('success', () => as.put({id: q.result, blob: copia})); return q; });
+    PISTAS.push(p); n++;
+  }
+  PISTAS.sort((a, b) => orden.compare(a.name, b.name)); pinta();
+  return {n, rep, no: files.length - buenas.length};
+}
+function falla(e){ return e && e.name === 'QuotaExceededError' ? 'No cabe más música en el móvil. Borra alguna canción y prueba otra vez.' : 'No se ha podido guardar. Prueba otra vez con menos canciones.'; }
+$('addBtn').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  const fs = [...e.target.files]; if(!fs.length) return;
+  try{
+    const r = await anade(fs, 'movil');
+    di([r.n ? (r.n === 1 ? 'Añadida 1 canción.' : `Añadidas ${r.n} canciones.`) : '', r.rep ? (r.rep === 1 ? '1 ya la tenías.' : `${r.rep} ya las tenías.`) : '', r.no ? (r.no === 1 ? '1 archivo no es de música.' : `${r.no} archivos no son de música.`) : ''].join(' '));
+  }catch(err){ di(falla(err)); }
+  e.target.value = '';
+};
+
+/* ---------- lista ---------- */
+function visibles(){ return filtro === 'todas' ? PISTAS : PISTAS.filter(p => p.src === filtro); }
+function pinta(){
+  const g = PISTAS.filter(p => p.src === 'gmail').length, m = PISTAS.length - g;
+  if(!g || !m) filtro = 'todas';
+  filtEl.hidden = !(g && m);
+  filtEl.innerHTML = [['todas','Todas',PISTAS.length],['movil','Del móvil',m],['gmail','De Gmail',g]].map(([k,t,n]) => `<button data-f="${k}" aria-pressed="${k===filtro}">${t} (${n})</button>`).join('');
+  const v = visibles();
+  pistasEl.innerHTML = v.length ? v.map((p, i) => `<div class="pista" data-id="${p.id}"><button class="ir"><span class="n">${i+1}</span><span class="tx"><b>${esc(p.title)}</b><small>${esc(p.artist || (p.src === 'gmail' ? 'De Gmail' : 'Del móvil'))}</small></span></button><button class="del" aria-label="Quitar ${esc(p.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21a2 2 0 0 1-2-2V7H4V5h5V3.5h6V5h5v2h-1v12a2 2 0 0 1-2 2zM9 9v9h2V9zm4 0v9h2V9z"/></svg></button></div>`).join('')
+    : '<div class="vacio"><strong>Aún no hay canciones</strong>Pulsa «Añadir del móvil» y elige tus mp3. Puedes marcar muchos a la vez. Después suenan sin internet.</div>';
+  marcaPista();
+}
+function marcaPista(){ pistasEl.querySelectorAll('.pista').forEach(e => e.classList.toggle('on', !!(current && current.pista && current.pista.id == e.dataset.id))); }
+filtEl.onclick = e => { const b = e.target.closest('button'); if(b){ filtro = b.dataset.f; pinta(); } };
+pistasEl.onclick = e => {
+  const f = e.target.closest('.pista'); if(!f) return;
+  const p = PISTAS.find(x => x.id == f.dataset.id), del = e.target.closest('.del');
+  if(!del){ eligePista(p); return; }
+  if(!del.classList.contains('seg')){
+    const antes = del.innerHTML; del.classList.add('seg'); del.textContent = '¿Quitar?';
+    setTimeout(() => { if(del.isConnected){ del.classList.remove('seg'); del.innerHTML = antes; } }, 3500); return;
+  }
+  quita(p);
+};
+async function quita(p){
+  await tx('readwrite', (a, b) => { a.delete(p.id); b.delete(p.id); });
+  if(p.gid) pon('gm-quitadas', JSON.stringify([...quitadas(), p.gid]));
+  pon('pos-' + p.id, null);
+  if(current && current.pista && current.pista.id === p.id){ pauseByUser(); audio.removeAttribute('src'); audio.load(); current = null; player.classList.remove('show'); }
+  PISTAS = PISTAS.filter(x => x !== p); cola = []; pinta(); di(`He quitado «${p.title}» de VicRadio. El archivo original sigue en su sitio.`);
+}
+
+/* ---------- sonar ---------- */
+function modoMusica(si){
+  document.querySelectorAll('.solo-mus').forEach(e => e.hidden = !si); document.body.classList.toggle('mus', si);
+  $('cAv').style.visibility = si ? '' : 'hidden';
+}
+function haceCola(p){
+  cola = visibles().slice(); if(!cola.includes(p)) cola = PISTAS.slice();
+  if(azar){ for(let i = cola.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [cola[i], cola[j]] = [cola[j], cola[i]]; } cola = [p, ...cola.filter(x => x !== p)]; }
+}
+function eligePista(p){
+  if(current && current.pista && current.pista.id === p.id){ wantPlay && !userPaused ? pauseByUser() : resume(); return; }
+  haceCola(p); malas = 0; tocaPista(p);
+}
+function preparaPista(p){            // enseña la canción sin hacerla sonar
+  current = {id: 'pista-' + p.id, pista: p, name: p.title, tag: p.artist || 'Mi música', urls: []};
+  clearTimeout(retryTimer); stopKeepAlive(); modoMusica(true);
+  pName.textContent = p.title; pBadge.textContent = p.cover ? '' : 'MP3';
+  if(urlCara) URL.revokeObjectURL(urlCara);
+  urlCara = p.cover ? URL.createObjectURL(p.cover) : '';
+  pBadge.style.background = urlCara ? `url(${urlCara})` : 'linear-gradient(135deg,#2f6bff,#7a3cff)';
+  player.classList.add('show'); markActive(true); marcaPista(); recuerda(); pintaCoche();
+}
+async function tocaPista(p, seguir){
+  guardaPos(); const mio = ++pideId;
+  wantPlay = true; userPaused = false; cambiando = true;
+  preparaPista(p); setIcon(ICON_LOAD, true); setState('Abriendo…', 'wait'); updateMediaMeta(current);
+  let a = null; try{ a = await tx('readonly', (_, s) => s.get(p.id)); }catch(e){}
+  if(mio !== pideId || !current || !current.pista || current.pista.id !== p.id) return;
+  if(!a){ cambiando = false; pistaMala(); return; }
+  if(urlPista) URL.revokeObjectURL(urlPista);
+  urlPista = URL.createObjectURL(a.blob);
+  audio.src = urlPista; audio.load();
+  const t = seguir ? +lee('pos-' + p.id) || 0 : 0;
+  if(t > 3) audio.addEventListener('loadedmetadata', () => { if(mio === pideId && t < audio.duration - 5) audio.currentTime = t; }, {once: true});
+  cambiando = false;
+  if(!wantPlay){ setIcon(ICON_PLAY, false); return; }
+  audio.play().catch(e => { if(mio === pideId && e.name === 'NotAllowedError'){ userPaused = true; wantPlay = false; setState('Toca para escuchar','off'); setIcon(ICON_PLAY,false); } });
+}
+function textoPista(){ const i = cola.indexOf(current.pista); malas = 0; return i < 0 ? 'Mi música' : `Canción ${i+1} de ${cola.length}`; }
+function pistaMala(){
+  if(!current || !current.pista || !audio.getAttribute('src') && !wantPlay) return;
+  const p = current.pista; malas++;
+  di(`No se puede abrir «${p.title}». Puede que el archivo esté dañado.`);
+  if(wantPlay && malas < cola.length && malas < 5) salta(1);
+  else { wantPlay = false; userPaused = true; setState('No se puede abrir','bad'); setIcon(ICON_PLAY,false); }
+}
+function finPista(){
+  pon('pos-' + current.pista.id, null);
+  if(repite){ audio.currentTime = 0; audio.play().catch(()=>{}); return; }
+  salta(1);
+}
+/* Siguiente o anterior: sirve para canciones y también para emisoras. */
+function salta(d){
+  if(!current) return;
+  if(!current.pista){ const i = STATIONS.indexOf(current); select(STATIONS[(i + d + STATIONS.length) % STATIONS.length]); return; }
+  if(d < 0 && audio.currentTime > 4){ audio.currentTime = 0; return; }
+  if(!cola.length) haceCola(current.pista);
+  const i = cola.indexOf(current.pista); pon('pos-' + current.pista.id, null); saltaGuardar = true;
+  tocaPista(cola[(i + d + cola.length) % cola.length]);
+}
+/* Por dónde iba: útil en audios largos. */
+let saltaGuardar = false, ultGuardado = 0;
+function guardaPos(){
+  if(saltaGuardar){ saltaGuardar = false; return; }
+  if(!current || !current.pista || !audio.getAttribute('src') || !(audio.duration > 0)) return;
+  pon('pos-' + current.pista.id, audio.currentTime > 5 && audio.currentTime < audio.duration - 10 ? Math.floor(audio.currentTime) : null);
+}
+function recuerda(){ if(current) pon('ultimo', current.id); }
+addEventListener('pagehide', guardaPos);
+audio.addEventListener('play', () => { if(current && current.pista){ wantPlay = true; userPaused = false; } });
+
+audio.addEventListener('timeupdate', () => {
+  if(!current || !current.pista || !(audio.duration > 0)) return;
+  const k = audio.currentTime / audio.duration;
+  if(!moviendo){ posEl.value = Math.round(k * 1000); $('tAct').textContent = mmss(audio.currentTime); }
+  $('tDur').textContent = mmss(audio.duration); $('cAv').firstChild.style.width = k * 100 + '%';
+  if(Date.now() - ultGuardado > 5000){ ultGuardado = Date.now(); guardaPos(); }
+});
+posEl.addEventListener('input', () => { moviendo = true; $('tAct').textContent = mmss(posEl.value / 1000 * (audio.duration || 0)); });
+posEl.addEventListener('change', () => { moviendo = false; if(audio.duration > 0){ audio.currentTime = posEl.value / 1000 * audio.duration; posSesion(); } });
+
+/* Lo que se ve en la pantalla del coche y en la pantalla bloqueada */
+function metaPista(p){
+  try{ navigator.mediaSession.metadata = new MediaMetadata({title: p.title, artist: p.artist || 'VicRadio', album: 'Mi música',
+    artwork: urlCara ? [{src: urlCara, sizes: '512x512', type: p.cover.type}] : [{src:'icon-192.png', sizes:'192x192', type:'image/png'},{src:'icon-512.png', sizes:'512x512', type:'image/png'}]}); }catch(e){}
+}
+function posSesion(){ try{ if(current && current.pista && audio.duration > 0 && isFinite(audio.duration)) navigator.mediaSession.setPositionState({duration: audio.duration, playbackRate: audio.playbackRate || 1, position: Math.min(audio.currentTime, audio.duration)}); }catch(e){} }
+['playing','seeked','loadedmetadata'].forEach(k => audio.addEventListener(k, posSesion));
+
+$('prevBtn').onclick = $('cPrev').onclick = () => salta(-1);
+$('nextBtn').onclick = $('cNext').onclick = () => salta(1);
+function pintaModos(){ $('azar').setAttribute('aria-pressed', azar); $('rep').setAttribute('aria-pressed', repite); }
+$('azar').onclick = () => { azar = !azar; pon('azar', azar ? '1' : '0'); if(current && current.pista){ haceCola(current.pista); if(wantPlay) setState(textoPista(),'live'); } pintaModos(); };
+$('rep').onclick = () => { repite = !repite; pintaModos(); };
+pintaModos();
+
+/* ---------- pestañas ---------- */
+function pestana(m){
+  $('tRadio').setAttribute('aria-selected', !m); $('tMus').setAttribute('aria-selected', m);
+  listEl.hidden = m; $('musica').hidden = !m; $('hint').hidden = m; pon('pestana', m ? 'musica' : 'radio');
+  if(m) miraGmail();
+}
+$('tRadio').onclick = () => pestana(false); $('tMus').onclick = () => pestana(true);
+
+/* ---------- modo coche ---------- */
+let luz = null;
+async function pantallaEncendida(si){
+  try{ if(si && !luz && 'wakeLock' in navigator){ luz = await navigator.wakeLock.request('screen'); luz.addEventListener('release', () => luz = null); } else if(!si && luz){ await luz.release(); luz = null; } }catch(e){}
+}
+function coche(si){ $('coche').hidden = !si; pantallaEncendida(si); pintaCoche(); if(si) $('cPlay').focus({preventScroll:true}); else $('cocheBtn').focus({preventScroll:true}); }
+function pintaCoche(d, spin){
+  const c = $('coche'); if(!c) return;
+  const mus = !!(current && current.pista);
+  $('cTit').textContent = current ? current.name : 'Elige qué escuchar';
+  $('cSub').textContent = current ? (current.tag || '') : 'Toca Radio o Mi música';
+  $('cRadio').setAttribute('aria-pressed', !!current && !mus); $('cMus').setAttribute('aria-pressed', mus);
+  $('cAv').style.visibility = mus ? '' : 'hidden';
+  if(d){ const s = $('cPlay').querySelector('svg'); s.querySelector('path').setAttribute('d', d); s.classList.toggle('spin', !!spin); }
+}
+$('cocheBtn').onclick = () => coche(true); $('cSal').onclick = () => coche(false);
+addEventListener('keydown', e => { if(e.key === 'Escape'){ if(!$('hojaGm')) coche(false); else $('hojaGm').remove(); } });
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && !$('coche').hidden) pantallaEncendida(true); });
+$('cPlay').onclick = () => current ? playBtn.click() : $('cRadio').click();
+$('cRadio').onclick = () => { if(current && !current.pista) return; select(STATIONS.find(s => s.id === lee('emisora')) || STATIONS[0]); };
+$('cMus').onclick = () => {
+  if(current && current.pista) return;
+  if(!PISTAS.length){ $('cTit').textContent = 'Aún no hay canciones'; $('cSub').textContent = 'Añádelas antes de salir'; return; }
+  const p = PISTAS.find(x => x.id == lee('pista')) || PISTAS[0]; haceCola(p); tocaPista(p, true);
+};
+audio.addEventListener('playing', () => { if(current) pon(current.pista ? 'pista' : 'emisora', current.pista ? current.pista.id : current.id); });
+
+/* ---------- Gmail ----------
+   La app no entra en el correo. Habla con un pequeño programa que vive en la
+   cuenta de Google del dueño y que solo entrega audios de la etiqueta VicRadio.
+   La dirección y la clave se guardan solo en este aparato. */
+function gmCfg(){ try{ return JSON.parse(lee('gmail') || 'null'); }catch(e){ return null; } }
+function quitadas(){ try{ return JSON.parse(lee('gm-quitadas') || '[]'); }catch(e){ return []; } }
+async function gmPide(x, cfg){
+  cfg = cfg || gmCfg(); const r = await fetch(cfg.u + '?k=' + encodeURIComponent(cfg.k) + (x || ''), {cache:'no-store'});
+  const j = await r.json(); if(j.error) throw new Error(j.error); return j;
+}
+async function gmNuevas(cfg){ const q = quitadas(); return (await gmPide('', cfg)).pistas.filter(x => !q.includes(x.id) && !PISTAS.some(p => p.gid === x.id)); }
+let mirando = false;
+async function miraGmail(){
+  if(!gmCfg() || mirando || !navigator.onLine) return; mirando = true;
+  try{ const n = (await gmNuevas()).length; $('gmBtn').textContent = n ? `Traer de Gmail (${n})` : 'Traer de Gmail'; }catch(e){}
+  mirando = false;
+}
+$('gmBtn').onclick = async () => {
+  if(!gmCfg()){ hojaGmail(); return; }
+  const b = $('gmBtn'); b.disabled = true; di('Mirando en Gmail…');
+  try{
+    const l = await gmNuevas(); let n = 0;
+    for(const x of l){
+      di(`Bajando ${n+1} de ${l.length}: ${x.nombre}`);
+      const j = await gmPide('&id=' + encodeURIComponent(x.id)), bin = atob(j.datos), u = new Uint8Array(bin.length);
+      for(let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      const r = await anade([new File([u], x.nombre, {type: 'audio/mpeg'})], 'gmail', x.id);
+      if(r.rep) pon('gm-quitadas', JSON.stringify([...quitadas(), x.id]));
+      n += r.n;
+    }
+    di(n ? (n === 1 ? 'Ha llegado 1 canción de Gmail.' : `Han llegado ${n} canciones de Gmail.`) : 'No hay canciones nuevas en Gmail. Mándate un correo con el asunto VicRadio y el mp3 dentro.');
+    b.textContent = 'Traer de Gmail';
+  }catch(e){ di(!navigator.onLine ? 'No hay internet. Prueba cuando tengas.' : e.name === 'QuotaExceededError' ? falla(e) : 'Gmail no contesta. Prueba otra vez en un rato.'); }
+  b.disabled = false;
+};
+function guion(k){ return `// VicRadio: entrega a la app los audios de la etiqueta VicRadio. Nada más.
+const CLAVE = '${k}';
+const ETIQUETA = 'VicRadio';
+const AUDIO = /\\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)$/i;
+
+function preparar() {
+  if (!GmailApp.getUserLabelByName(ETIQUETA)) GmailApp.createLabel(ETIQUETA);
+}
+
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.k !== CLAVE) return sale({ error: 'clave' });
+  preparar();
+  const pistas = [];
+  GmailApp.search('has:attachment {label:' + ETIQUETA + ' (subject:' + ETIQUETA + ' from:me)}', 0, 60).forEach(function (h) {
+    h.getMessages().forEach(function (m) {
+      m.getAttachments({ includeInlineImages: false }).forEach(function (a, i) {
+        if (AUDIO.test(a.getName())) pistas.push({ id: m.getId() + '.' + i, nombre: a.getName(), a: a });
+      });
+    });
+  });
+  if (p.id) {
+    const x = pistas.filter(function (y) { return y.id === p.id; })[0];
+    return sale(x ? { datos: Utilities.base64Encode(x.a.getBytes()) } : { error: 'no está' });
+  }
+  return sale({ pistas: pistas.map(function (y) { return { id: y.id, nombre: y.nombre }; }) });
+}
+
+function sale(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+`; }
+function hojaGmail(){
+  let k = lee('gm-clave'); if(!k){ k = [...crypto.getRandomValues(new Uint8Array(18))].map(x => x.toString(16).padStart(2,'0')).join(''); pon('gm-clave', k); }
+  const o = document.createElement('div'); o.className = 'hoja'; o.id = 'hojaGm';
+  o.innerHTML = `<div role="dialog" aria-modal="true" aria-labelledby="gmT"><h2 id="gmT">Conectar con Gmail</h2>
+    <p>Se hace una sola vez, mejor en el ordenador. Después, los mp3 que te mandes con el asunto <strong>VicRadio</strong>, o que guardes en la etiqueta <strong>VicRadio</strong>, salen aquí.</p>
+    <ol><li>Copia el programa y ábrelo en <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a>. Borra lo que haya, pega y guarda.</li>
+    <li>Pulsa <strong>Implementar → Nueva implementación → Aplicación web</strong>. En «Ejecutar como», tú. En «Quién tiene acceso», cualquier persona.</li>
+    <li>Da el permiso que pide Google y copia la dirección que acaba en <strong>/exec</strong>.</li><li>Pégala aquí abajo.</li></ol>
+    <button class="b2" id="gmCop">Copiar el programa</button>
+    <label for="gmU">Dirección que acaba en /exec</label><input id="gmU" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec">
+    <p class="aviso" id="gmA" role="status" style="margin-top:10px"></p>
+    <div class="fila"><button class="b2" id="gmX">Cerrar</button><button class="b2 pri" id="gmOk">Conectar</button></div></div>`;
+  document.body.appendChild(o);
+  const a = o.querySelector('#gmA');
+  o.onclick = e => { if(e.target === o) o.remove(); }; o.querySelector('#gmX').onclick = () => o.remove();
+  o.querySelector('#gmCop').onclick = async e => { try{ await navigator.clipboard.writeText(guion(k)); e.target.textContent = 'Copiado'; }catch(_){ a.textContent = 'No se ha podido copiar. Prueba en el ordenador.'; } };
+  o.querySelector('#gmOk').onclick = async () => {
+    const u = o.querySelector('#gmU').value.trim();
+    if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){ a.textContent = 'Esa dirección no es. Tiene que empezar por https://script.google.com y acabar en /exec.'; return; }
+    a.textContent = 'Probando…';
+    try{ await gmPide('', {u, k}); pon('gmail', JSON.stringify({u, k}));
+      const l = location.origin + location.pathname + '#gmail=' + btoa(JSON.stringify({u, k}));
+      a.textContent = 'Conectado. Para tenerlo en otro aparato, copia el enlace y ábrelo allí. No se lo pases a nadie.';
+      const b = o.querySelector('#gmOk'); b.textContent = 'Copiar enlace para el móvil'; b.onclick = () => navigator.clipboard.writeText(l).then(() => b.textContent = 'Copiado'); miraGmail();
+    }catch(e){ a.textContent = 'No contesta. Mira que en «Quién tiene acceso» ponga cualquier persona.'; }
+  };
+}
+function gmEnlace(){                 // enlace privado para conectar el móvil
+  const m = location.hash.match(/^#gmail=(.+)$/); if(!m) return false;
+  try{ const c = JSON.parse(atob(decodeURIComponent(m[1]))); if(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.u) && /^[a-f0-9]{20,}$/.test(c.k)){ pon('gmail', JSON.stringify({u:c.u, k:c.k})); di('Gmail conectado. Ya puedes traer tus canciones.'); } }catch(e){}
+  history.replaceState(null, '', location.pathname); return true;
+}
+
+/* ---------- arranque ---------- */
+carga().then(() => {
+  const q = new URLSearchParams(location.search), con = gmEnlace(), n = +q.get('nuevas');
+  pestana(con || q.has('musica') || (!q.has('coche') && lee('pestana') === 'musica'));
+  if(q.has('nuevas')) di(n > 0 ? (n === 1 ? 'Añadida 1 canción.' : `Añadidas ${n} canciones.`) : 'No ha llegado ningún audio. Prueba con «Añadir del móvil».');
+  if(location.search) history.replaceState(null, '', location.pathname);
+  // Deja lista la última emisora o canción: con un toque sigue sonando.
+  const u = lee('ultimo');
+  if(u && !current){
+    const s = STATIONS.find(x => x.id === u), p = PISTAS.find(x => 'pista-' + x.id === u);
+    if(p){ haceCola(p); preparaPista(p); setState('Toca para seguir','off'); }
+    else if(s){ current = s; modoMusica(false); pName.textContent = s.name; pBadge.textContent = s.abbr; pBadge.style.background = `linear-gradient(135deg, ${s.color}, ${shade(s.color)})`; player.classList.add('show'); setState('Toca para escuchar','off'); markActive(true); pintaCoche(); }
+  }
+  if(q.has('coche')) coche(true);
+});
 
 /* ---------- instalación PWA ---------- */
 let deferred=null;
@@ -477,12 +991,12 @@ hint.textContent = isIOS
 <script>
 // ===== Novedades (salen una sola vez en cada dispositivo) =====
 (function(){
-  var ID='2026-10-17', K='novedades-vicradio', ITEMS=["📻 <b>COPE Granada</b> vuelve a sonar: había cambiado la dirección de su emisión y ya está puesta la nueva."];
+  var ID='2027-01-02', K='novedades-vicradio', ITEMS=["<b>Ahora también pone tu música.</b> En «Mi música» añades los mp3 del móvil o de Gmail, y el botón «Coche» pone los mandos en grande."];
   function ver(){ try{ if(localStorage.getItem(K)===ID) return; }catch(e){ return; }
     var d=document.createElement('div');
     d.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:99999;padding:18px;font-family:inherit';
     d.innerHTML='<div role="dialog" aria-modal="true" style="background:#fff;border-radius:16px;max-width:420px;width:100%;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.3);color:#1e293b">'+
-      '<div style="font-size:1.2rem;font-weight:800;margin-bottom:10px">✨ Novedades</div>'+
+      '<div style="font-size:1.2rem;font-weight:800;margin-bottom:10px">Novedades</div>'+
       '<ul style="margin:0 0 16px;padding-left:20px;line-height:1.5;font-size:.95rem">'+ITEMS.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul>'+
       '<button type="button" style="width:100%;background:#2563eb;color:#fff;border:0;border-radius:10px;padding:12px;font-size:1rem;font-weight:700;cursor:pointer">¡Entendido!</button></div>';
     function cerrar(){ try{ localStorage.setItem(K,ID); }catch(e){} d.remove(); }
