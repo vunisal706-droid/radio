@@ -1,16 +1,18 @@
-// VicRadio · service worker v2
+// VicMusic · service worker v2
 // - El HTML se pide SIEMPRE primero a la red (así las actualizaciones llegan al móvil).
 // - Los iconos y el manifest se sirven desde caché.
 // - El audio nunca se cachea (es streaming en directo).
-const CACHE = 'vicradio-v6-b2701021700';
+const CACHE = 'vicradio-v6-b2701021900';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './vm-192.png',
+  './vm-512.png',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
-  './favicon.svg'
+  './favicon-32.png'
 ];
 
 self.addEventListener('install', (e) => {
@@ -32,7 +34,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
 
-  // «Compartir» un mp3 con VicRadio desde Gmail, WhatsApp o Archivos.
+  // «Compartir» un mp3 con VicMusic desde Gmail, WhatsApp o Archivos.
   if (req.method === 'POST' && new URL(req.url).pathname.endsWith('/compartir')) {
     e.respondWith((async () => {
       let n = 0;

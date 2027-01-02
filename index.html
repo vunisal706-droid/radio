@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VicRadio</title>
+<title>VicMusic</title>
 <meta name="description" content="Radio en directo y reproductor de tu música: Radio Marca, Cadena SER Granada, COPE Granada, Canal Sur Radio y Onda Cero.">
 <meta name="theme-color" content="#2f6bff">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="VicRadio">
+<meta name="apple-mobile-web-app-title" content="VicMusic">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
   :root{
@@ -29,7 +29,7 @@
   }
   .wrap{max-width:520px; margin:0 auto; padding:22px 18px 200px}
   header{display:flex; align-items:center; gap:12px; margin:8px 2px 22px}
-  header .logo{width:44px;height:44px;border-radius:13px;box-shadow:var(--shadow)}
+  header .logo{width:52px;height:52px;border-radius:13px;box-shadow:var(--shadow)}
   header h1{font-size:20px; margin:0; letter-spacing:.2px}
   header p{margin:2px 0 0; font-size:13px; color:var(--muted)}
 
@@ -213,9 +213,9 @@
 <body>
 <div class="wrap">
   <header>
-    <img class="logo" src="icon-192.png" alt="VicRadio" width="44" height="44">
+    <img class="logo" src="icon-192.png" alt="VicMusic" width="52" height="52">
     <div class="ht">
-      <h1>VicRadio</h1>
+      <h1>VicMusic</h1>
       <p>Tu radio y tu música</p>
     </div>
     <button class="coche-btn" id="cocheBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 2 2v5h-2v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18H8v1.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V18H3v-5a2 2 0 0 1 2-2zm2.1 0h9.8l-1.2-3.6H8.3zM6.5 15.5a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zm11 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z"/></svg>Coche</button>
@@ -612,7 +612,7 @@ function updateMediaMeta(s){
   try{ navigator.mediaSession.setPositionState(); }catch(e){}
   try{
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: s.name, artist: s.tag, album: 'VicRadio',
+      title: s.name, artist: s.tag, album: 'VicMusic',
       artwork: [{ src:'icon-192.png', sizes:'192x192', type:'image/png' },
                 { src:'icon-512.png', sizes:'512x512', type:'image/png' }]
     });
@@ -678,7 +678,7 @@ async function tx(modo, f){
 const orden = new Intl.Collator('es', {numeric:true, sensitivity:'base'});
 async function carga(){
   try{ PISTAS = await tx('readonly', p => p.getAll()) || []; }
-  catch(e){ PISTAS = []; di('Este navegador no deja guardar música. Abre VicRadio en Chrome, sin modo incógnito.'); }
+  catch(e){ PISTAS = []; di('Este navegador no deja guardar música. Abre VicMusic en Chrome, sin modo incógnito.'); }
   // Las que llegan con «Compartir» aún no tienen título
   for(const p of PISTAS.filter(x => x.leer)){
     try{ const a = await tx('readonly', (_, s) => s.get(p.id)); Object.assign(p, await etiquetas(a.blob, p.name)); }catch(e){ p.title = limpio(p.name); }
@@ -777,7 +777,7 @@ async function quita(p){
   if(p.gid) pon('gm-quitadas', JSON.stringify([...quitadas(), p.gid]));
   pon('pos-' + p.id, null);
   if(current && current.pista && current.pista.id === p.id){ pauseByUser(); audio.removeAttribute('src'); audio.load(); current = null; player.classList.remove('show'); }
-  PISTAS = PISTAS.filter(x => x !== p); cola = []; pinta(); di(`He quitado «${p.title}» de VicRadio. El archivo original sigue en su sitio.`);
+  PISTAS = PISTAS.filter(x => x !== p); cola = []; pinta(); di(`He quitado «${p.title}» de VicMusic. El archivo original sigue en su sitio.`);
 }
 
 /* ---------- sonar ---------- */
@@ -863,7 +863,7 @@ posEl.addEventListener('change', () => { moviendo = false; if(audio.duration > 0
 
 /* Lo que se ve en la pantalla del coche y en la pantalla bloqueada */
 function metaPista(p){
-  try{ navigator.mediaSession.metadata = new MediaMetadata({title: p.title, artist: p.artist || 'VicRadio', album: 'Mi música',
+  try{ navigator.mediaSession.metadata = new MediaMetadata({title: p.title, artist: p.artist || 'VicMusic', album: 'Mi música',
     artwork: urlCara ? [{src: urlCara, sizes: '512x512', type: p.cover.type}] : [{src:'icon-192.png', sizes:'192x192', type:'image/png'},{src:'icon-512.png', sizes:'512x512', type:'image/png'}]}); }catch(e){}
 }
 function posSesion(){ try{ if(current && current.pista && audio.duration > 0 && isFinite(audio.duration)) navigator.mediaSession.setPositionState({duration: audio.duration, playbackRate: audio.playbackRate || 1, position: Math.min(audio.currentTime, audio.duration)}); }catch(e){} }
@@ -974,7 +974,7 @@ async function traeDrive(l){
   b.disabled = false; bajando = false;
 }
 $('gmBtn').onclick = () => gmCfg() ? traeDrive() : hojaDrive();
-function guion(k){ return `// VicRadio: entrega a la app los audios de la carpeta VicRadio de Drive. Solo lee.
+function guion(k){ return `// VicMusic: entrega a la app los audios de la carpeta VicRadio de Drive. Solo lee.
 const CLAVE = '${k}';
 const CARPETA = 'VicRadio';
 const AUDIO = /\\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)$/i;
@@ -1213,7 +1213,7 @@ hint.textContent = isIOS
 <script>
 // ===== Novedades (salen una sola vez en cada dispositivo) =====
 (function(){
-  var ID='2027-01-02-pantalla', K='novedades-vicradio', ITEMS=["<b>LOS40:</b> mientras suena, la pantalla no se apaga sola. Si la apagas tú, la canción sigue al encenderla."];
+  var ID='2027-01-02-vicmusic', K='novedades-vicradio', ITEMS=["<b>Ahora se llama VicMusic</b>, con icono nuevo. Todo lo demás sigue igual."];
   function ver(){ try{ if(localStorage.getItem(K)===ID) return; }catch(e){ return; }
     var d=document.createElement('div');
     d.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:99999;padding:18px;font-family:inherit';
