@@ -2,7 +2,7 @@
 // - El HTML se pide SIEMPRE primero a la red (así las actualizaciones llegan al móvil).
 // - Los iconos y el manifest se sirven desde caché.
 // - El audio nunca se cachea (es streaming en directo).
-const CACHE = 'vicradio-v6-b2701021500';
+const CACHE = 'vicradio-v6-b2701021600';
 const ASSETS = [
   './',
   './index.html',

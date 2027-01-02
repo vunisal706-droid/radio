@@ -103,8 +103,9 @@
   .coche-btn{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:0;border-radius:14px;cursor:pointer;
     background:var(--ink);color:#fff;font-family:inherit;font-weight:700;font-size:15px;line-height:1}
   .coche-btn svg{width:22px;height:22px;fill:#fff}
-  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#e4eaf6;border-radius:16px;padding:5px;margin-bottom:18px}
+  .tabs{display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr;gap:4px;background:#e4eaf6;border-radius:16px;padding:5px;margin-bottom:18px}
   .tabs button{min-height:48px;border:0;border-radius:12px;background:transparent;color:#45526e;font-family:inherit;font-weight:700;font-size:16px;line-height:1;cursor:pointer}
+  .tabs button{font-size:15px !important;padding:0 2px}
   .tabs button[aria-selected=true]{background:#fff;color:var(--accent);box-shadow:0 2px 8px rgba(21,44,84,.14)}
   button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   [hidden]{display:none !important}
@@ -149,6 +150,18 @@
   .est svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
   .est[aria-pressed=true]{color:#b97500}.est[aria-pressed=true] svg{fill:#ffc53d}
   .meta h2{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  /* LOS40 */
+  .tele{position:sticky;top:0;z-index:10;margin:0 -18px 14px;padding:0 18px 12px;background:var(--bg)}
+  .vid{aspect-ratio:16/9;min-height:200px;width:100%;border-radius:16px;overflow:hidden;background:#dfe7f6;box-shadow:var(--shadow)}
+  .vid iframe{width:100%;height:100%;border:0;display:block}
+  .y-man{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
+  .y-man button{width:64px;height:64px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:var(--shadow);cursor:pointer;display:grid;place-items:center}
+  .y-man svg{width:32px;height:32px;fill:currentColor}.y-man .gr{width:76px;height:76px;background:var(--accent);color:#fff}.y-man .gr svg{width:38px;height:38px}
+  .pista .ir .tx b{white-space:normal}
+  .pista.no{opacity:.6}
+  body.cua .player{display:none}
+  body.cua .wrap{padding-bottom:40px}
+  .fuente{margin:16px 4px;font-size:14px;line-height:1.5;color:#45526e}.fuente a{color:#1d4fd1}
   /* Mandos nuevos del reproductor */
   .sk{width:44px;height:48px;flex:0 0 auto;border:0;background:none;cursor:pointer;padding:0;color:var(--ink)}
   .sk svg{width:28px;height:28px;fill:currentColor}
@@ -211,6 +224,7 @@
   <div class="tabs" role="tablist">
     <button role="tab" id="tRadio" aria-selected="true" aria-controls="list">Radio</button>
     <button role="tab" id="tMus" aria-selected="false" aria-controls="musica">Mi música</button>
+    <button role="tab" id="tCua" aria-selected="false" aria-controls="cuarenta">LOS40</button>
     <button role="tab" id="tBus" aria-selected="false" aria-controls="buscar">Buscar</button>
   </div>
 
@@ -225,6 +239,20 @@
     <p class="aviso" id="aviso" role="status"></p>
     <div class="filt" id="filt" hidden></div>
     <div class="pistas" id="pistas"></div>
+  </section>
+
+  <section id="cuarenta" role="tabpanel" aria-labelledby="tCua" hidden>
+    <div class="tele">
+      <div class="vid"><div id="ytv"></div></div>
+      <div class="y-man">
+        <button id="yPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+        <button id="yPlay" class="gr" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <button id="yNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg></button>
+      </div>
+    </div>
+    <p class="aviso" id="avCua" role="status"></p>
+    <div class="pistas" id="lcua" hidden></div>
+    <p class="fuente">Es la <a href="https://www.youtube.com/playlist?list=PLEo57GFTc6xam6YcDO5y8Q0VuVcdflzc-" target="_blank" rel="noopener">lista oficial de LOS40</a> en YouTube. Cambia sola cada semana. El orden no es el del ranking: los puestos están en <a href="https://los40.com/lista40/" target="_blank" rel="noopener">los40.com</a>. Con la pantalla apagada, YouTube se para.</p>
   </section>
 
   <section id="buscar" role="tabpanel" aria-labelledby="tBus" hidden>
@@ -850,12 +878,12 @@ pintaModos();
 
 /* ---------- pestañas ---------- */
 function pestana(m){
-  const q = m === 'buscar' ? 'buscar' : m ? 'musica' : 'radio';
-  $('tRadio').setAttribute('aria-selected', q === 'radio'); $('tMus').setAttribute('aria-selected', q === 'musica'); $('tBus').setAttribute('aria-selected', q === 'buscar');
+  const q = m === 'buscar' || m === 'cuarenta' ? m : m ? 'musica' : 'radio';
+  $('tRadio').setAttribute('aria-selected', q === 'radio'); $('tMus').setAttribute('aria-selected', q === 'musica'); $('tBus').setAttribute('aria-selected', q === 'buscar'); $('tCua').setAttribute('aria-selected', q === 'cuarenta'); $('cuarenta').hidden = q !== 'cuarenta';
   listEl.hidden = q !== 'radio'; $('musica').hidden = q !== 'musica'; $('buscar').hidden = q !== 'buscar'; $('hint').hidden = q !== 'radio'; pon('pestana', q);
-  if(q === 'musica') miraDrive(); if(q === 'buscar') abreBuscar();
+  if(q === 'musica') miraDrive(); if(q === 'buscar') abreBuscar(); q === 'cuarenta' ? abreCua() : paraYT(); barraYT();
 }
-$('tBus').onclick = () => pestana('buscar');
+$('tBus').onclick = () => pestana('buscar'); $('tCua').onclick = () => pestana('cuarenta');
 $('tRadio').onclick = () => pestana(false); $('tMus').onclick = () => pestana(true);
 
 /* ---------- modo coche ---------- */
@@ -863,7 +891,7 @@ let luz = null;
 async function pantallaEncendida(si){
   try{ if(si && !luz && 'wakeLock' in navigator){ luz = await navigator.wakeLock.request('screen'); luz.addEventListener('release', () => luz = null); } else if(!si && luz){ await luz.release(); luz = null; } }catch(e){}
 }
-function coche(si){ $('coche').hidden = !si; pantallaEncendida(si); pintaCoche(); if(si) $('cPlay').focus({preventScroll:true}); else $('cocheBtn').focus({preventScroll:true}); }
+function coche(si){ if(si) paraYT(); $('coche').hidden = !si; pantallaEncendida(si); pintaCoche(); if(si) $('cPlay').focus({preventScroll:true}); else $('cocheBtn').focus({preventScroll:true}); }
 function pintaCoche(d, spin){
   const c = $('coche'); if(!c) return;
   const mus = !!(current && current.pista);
@@ -1081,10 +1109,63 @@ $('qb').addEventListener('search', () => { if(!$('qb').value) $('fb').requestSub
 function abreBuscar(){ if(buscarListo) return; buscarListo = true; canciones(); estilo('Éxitos'); }
 pintaFavs();
 
+/* ---------- LOS40: su lista oficial, con el reproductor de YouTube ----------
+   YouTube pide que el vídeo esté a la vista: al cambiar de pestaña se para. */
+const LISTA40 = 'PLEo57GFTc6xam6YcDO5y8Q0VuVcdflzc-';
+let yt = null, ytListo = false, c40 = [], iY = -1, ySuena = false, yFallos = 0, cuaPedida = false;
+function paraYT(){ if(yt && ytListo && ySuena) yt.pauseVideo(); }
+function barraYT(){ document.body.classList.toggle('cua', !$('cuarenta').hidden && !(wantPlay && !userPaused)); }
+function pintaCua(){
+  $('lcua').hidden = !c40.length;
+  $('lcua').innerHTML = c40.map((v, i) => `<div class="pista${i === iY ? ' on' : ''}${v.no ? ' no' : ''}" data-i="${i}"><button class="ir"><span class="n">${i + 1}</span><span class="tx"><b>${esc(v.t)}</b>${v.no ? '<small>Solo se ve en YouTube</small>' : ''}</span></button></div>`).join('');
+}
+function titulo(t){ return t.replace(/\s*[\(\[][^\)\]]*(official|oficial|video|vídeo|videoclip|audio|visuali[sz]er|lyric|MV)[^\)\]]*[\)\]]/gi, '').replace(/\s*[|│]\s*(video|vídeo|audio)[^|]*$/i, '').replace(/\s+Official MV$/i, '').trim(); }
+function cargaAPI(){
+  return new Promise((ok, mal) => {
+    if(window.YT && YT.Player) return ok(); window.onYouTubeIframeAPIReady = ok;
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = mal; document.head.appendChild(s); setTimeout(mal, 15000);
+  });
+}
+async function abreCua(){
+  if(cuaPedida) return; cuaPedida = true; $('avCua').textContent = 'Abriendo la lista…';
+  try{ const g = JSON.parse(lee('l40') || 'null'); if(g && g.length){ c40 = g; pintaCua(); } }catch(e){}
+  try{
+    await cargaAPI();
+    yt = new YT.Player('ytv', {host: 'https://www.youtube-nocookie.com', playerVars: {listType: 'playlist', list: LISTA40, playsinline: 1, rel: 0}, events: {
+      onReady: async () => {
+        ytListo = true; let ids = [];
+        for(let n = 0; n < 20 && !ids.length; n++){ ids = yt.getPlaylist() || []; if(!ids.length) await new Promise(r => setTimeout(r, 400)); }
+        if(!ids.length){ $('avCua').textContent = 'No sale la lista. Pulsa el botón del vídeo para oírla.'; return; }
+        const l = await Promise.all([...new Set(ids)].map(id => fetch('https://www.youtube.com/oembed?format=json&url=https://youtu.be/' + id).then(r => r.json()).then(j => ({id, t: titulo(j.title), a: j.author_name})).catch(() => null)));
+        const ya = iY >= 0 ? c40[iY].id : '', b = l.filter(v => v && v.a !== 'LOS40');   // fuera las cortinillas de la emisora
+        if(b.length){ c40 = b; iY = ya ? b.findIndex(v => v.id === ya) : -1; pon('l40', JSON.stringify(b)); pintaCua(); }
+        $('avCua').textContent = `${c40.length} canciones de esta semana. Suenan enteras y seguidas.`;
+      },
+      onStateChange: e => {
+        ySuena = e.data === 1 || e.data === 3;
+        if(e.data === 1){ yFallos = 0; if(current && wantPlay) pauseByUser(); if(iY < 0){ const id = (yt.getVideoData() || {}).video_id, k = c40.findIndex(v => v.id === id); if(k >= 0){ iY = k; pintaCua(); } } }
+        if(e.data === 0) ponY(iY + 1);
+        $('yPlay').querySelector('path').setAttribute('d', ySuena ? ICON_PAUSE : ICON_PLAY);
+        if(!$('cuarenta').hidden) pantallaEncendida(ySuena); barraYT();
+      },
+      onError: () => { if(c40[iY]) c40[iY].no = true; pintaCua(); if(++yFallos < 6) ponY(iY + 1); else $('avCua').textContent = 'YouTube no deja abrir estas canciones aquí.'; }
+    }});
+  }catch(e){ cuaPedida = false; $('avCua').textContent = navigator.onLine ? 'YouTube no contesta. Prueba en un rato.' : 'No hay internet.'; }
+}
+function ponY(i){
+  if(!ytListo || !c40.length) return; iY = (i + c40.length) % c40.length;
+  if(current && wantPlay) pauseByUser(); yt.loadVideoById(c40[iY].id);
+  $('lcua').querySelectorAll('.pista').forEach((e, n) => e.classList.toggle('on', n === iY));
+}
+$('lcua').onclick = e => { const f = e.target.closest('.pista'); if(!f) return; const i = +f.dataset.i; if(c40[i].no) open('https://youtu.be/' + c40[i].id, '_blank', 'noopener'); else ponY(i); };
+$('yNext').onclick = () => ponY(iY + 1); $('yPrev').onclick = () => ponY(iY < 0 ? 0 : iY - 1);
+$('yPlay').onclick = () => { if(!ytListo) return; if(iY < 0) ponY(0); else ySuena ? yt.pauseVideo() : yt.playVideo(); };
+audio.addEventListener('playing', () => { paraYT(); barraYT(); });
+
 /* ---------- arranque ---------- */
 carga().then(() => {
   const q = new URLSearchParams(location.search), con = gmEnlace(), n = +q.get('nuevas');
-  pestana(con || q.has('musica') ? true : !q.has('coche') && lee('pestana') !== 'radio' && lee('pestana') ? (lee('pestana') === 'musica' ? true : 'buscar') : false);
+  pestana(con || q.has('musica') ? true : !q.has('coche') && lee('pestana') !== 'radio' && lee('pestana') ? (lee('pestana') === 'musica' ? true : lee('pestana')) : false);
   if(q.has('nuevas')) di(n > 0 ? (n === 1 ? 'Añadida 1 canción.' : `Añadidas ${n} canciones.`) : 'No ha llegado ningún audio. Prueba con «Añadir del móvil».');
   if(location.search) history.replaceState(null, '', location.pathname);
   // Deja lista la última emisora o canción: con un toque sigue sonando.
@@ -1120,7 +1201,7 @@ hint.textContent = isIOS
 <script>
 // ===== Novedades (salen una sola vez en cada dispositivo) =====
 (function(){
-  var ID='2027-01-02-buscar', K='novedades-vicradio', ITEMS=["<b>Nueva pestaña «Buscar».</b> Encuentra las canciones del momento y cientos de emisoras. Con la estrella guardas las que te gusten."];
+  var ID='2027-01-02-los40', K='novedades-vicradio', ITEMS=["<b>Nueva pestaña «LOS40».</b> Las canciones de su lista oficial, enteras y dentro de la app."];
   function ver(){ try{ if(localStorage.getItem(K)===ID) return; }catch(e){ return; }
     var d=document.createElement('div');
     d.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:99999;padding:18px;font-family:inherit';
