@@ -142,7 +142,7 @@
   .modos button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid #d5def1;background:#fff;color:#45526e;font-family:inherit;font-weight:600;font-size:14px;line-height:1;cursor:pointer}
   .modos button[aria-pressed=true]{background:#eaf0ff;border-color:var(--accent);color:#1d4fd1}
   body.mus .wrap{padding-bottom:290px}
-  /* Hoja de Gmail */
+  /* Hoja de Drive */
   .hoja{position:fixed;inset:0;z-index:60;background:rgba(15,27,51,.5);display:flex;align-items:flex-end;justify-content:center}
   .hoja>div{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));line-height:1.5}
   .hoja h2{margin:0 0 8px;font-size:22px}.hoja ol{padding-left:22px;margin:10px 0}.hoja li{margin-bottom:10px}
@@ -200,7 +200,7 @@
   <section id="musica" role="tabpanel" aria-labelledby="tMus" hidden>
     <div class="acc">
       <button class="pri" id="addBtn">Añadir del móvil</button>
-      <button id="gmBtn">Traer de Gmail</button>
+      <button id="gmBtn">Traer de Drive</button>
     </div>
     <input type="file" id="file" multiple accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.flac" hidden>
     <p class="aviso" id="aviso" role="status"></p>
@@ -692,12 +692,12 @@ $('file').onchange = async e => {
 /* ---------- lista ---------- */
 function visibles(){ return filtro === 'todas' ? PISTAS : PISTAS.filter(p => p.src === filtro); }
 function pinta(){
-  const g = PISTAS.filter(p => p.src === 'gmail').length, m = PISTAS.length - g;
+  const g = PISTAS.filter(p => p.src === 'drive').length, m = PISTAS.length - g;
   if(!g || !m) filtro = 'todas';
   filtEl.hidden = !(g && m);
-  filtEl.innerHTML = [['todas','Todas',PISTAS.length],['movil','Del móvil',m],['gmail','De Gmail',g]].map(([k,t,n]) => `<button data-f="${k}" aria-pressed="${k===filtro}">${t} (${n})</button>`).join('');
+  filtEl.innerHTML = [['todas','Todas',PISTAS.length],['movil','Del móvil',m],['drive','De Drive',g]].map(([k,t,n]) => `<button data-f="${k}" aria-pressed="${k===filtro}">${t} (${n})</button>`).join('');
   const v = visibles();
-  pistasEl.innerHTML = v.length ? v.map((p, i) => `<div class="pista" data-id="${p.id}"><button class="ir"><span class="n">${i+1}</span><span class="tx"><b>${esc(p.title)}</b><small>${esc(p.artist || (p.src === 'gmail' ? 'De Gmail' : 'Del móvil'))}</small></span></button><button class="del" aria-label="Quitar ${esc(p.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21a2 2 0 0 1-2-2V7H4V5h5V3.5h6V5h5v2h-1v12a2 2 0 0 1-2 2zM9 9v9h2V9zm4 0v9h2V9z"/></svg></button></div>`).join('')
+  pistasEl.innerHTML = v.length ? v.map((p, i) => `<div class="pista" data-id="${p.id}"><button class="ir"><span class="n">${i+1}</span><span class="tx"><b>${esc(p.title)}</b><small>${esc(p.artist || (p.src === 'drive' ? 'De Drive' : 'Del móvil'))}</small></span></button><button class="del" aria-label="Quitar ${esc(p.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21a2 2 0 0 1-2-2V7H4V5h5V3.5h6V5h5v2h-1v12a2 2 0 0 1-2 2zM9 9v9h2V9zm4 0v9h2V9z"/></svg></button></div>`).join('')
     : '<div class="vacio"><strong>Aún no hay canciones</strong>Pulsa «Añadir del móvil» y elige tus mp3. Puedes marcar muchos a la vez. Después suenan sin internet.</div>';
   marcaPista();
 }
@@ -821,7 +821,7 @@ pintaModos();
 function pestana(m){
   $('tRadio').setAttribute('aria-selected', !m); $('tMus').setAttribute('aria-selected', m);
   listEl.hidden = m; $('musica').hidden = !m; $('hint').hidden = m; pon('pestana', m ? 'musica' : 'radio');
-  if(m) miraGmail();
+  if(m) miraDrive();
 }
 $('tRadio').onclick = () => pestana(false); $('tMus').onclick = () => pestana(true);
 
@@ -852,11 +852,11 @@ $('cMus').onclick = () => {
 };
 audio.addEventListener('playing', () => { if(current) pon(current.pista ? 'pista' : 'emisora', current.pista ? current.pista.id : current.id); });
 
-/* ---------- Gmail ----------
-   La app no entra en el correo. Habla con un pequeño programa que vive en la
-   cuenta de Google del dueño y que solo entrega audios de la etiqueta VicRadio.
+/* ---------- Google Drive ----------
+   La app no entra en Drive. Habla con un pequeño programa que vive en la
+   cuenta de Google del dueño y que solo entrega los audios de la carpeta VicRadio.
    La dirección y la clave se guardan solo en este aparato. */
-function gmCfg(){ try{ return JSON.parse(lee('gmail') || 'null'); }catch(e){ return null; } }
+function gmCfg(){ try{ return JSON.parse(lee('drive') || 'null'); }catch(e){ return null; } }
 function quitadas(){ try{ return JSON.parse(lee('gm-quitadas') || '[]'); }catch(e){ return []; } }
 async function gmPide(x, cfg){
   cfg = cfg || gmCfg(); const r = await fetch(cfg.u + '?k=' + encodeURIComponent(cfg.k) + (x || ''), {cache:'no-store'});
@@ -864,66 +864,78 @@ async function gmPide(x, cfg){
 }
 async function gmNuevas(cfg){ const q = quitadas(); return (await gmPide('', cfg)).pistas.filter(x => !q.includes(x.id) && !PISTAS.some(p => p.gid === x.id)); }
 let mirando = false;
-async function miraGmail(){
-  if(!gmCfg() || mirando || !navigator.onLine) return; mirando = true;
-  try{ const n = (await gmNuevas()).length; $('gmBtn').textContent = n ? `Traer de Gmail (${n})` : 'Traer de Gmail'; }catch(e){}
+async function miraDrive(){
+  if(!gmCfg() || mirando || bajando || !navigator.onLine) return; mirando = true;
+  try{
+    const l = await gmNuevas(); $('gmBtn').textContent = l.length ? `Traer de Drive (${l.length})` : 'Traer de Drive';
+    // Con wifi baja solo lo nuevo. Con datos, espera a que se pulse el botón.
+    if(l.length && navigator.connection && navigator.connection.type === 'wifi'){ mirando = false; traeDrive(l); }
+  }catch(e){}
   mirando = false;
 }
-$('gmBtn').onclick = async () => {
-  if(!gmCfg()){ hojaGmail(); return; }
-  const b = $('gmBtn'); b.disabled = true; di('Mirando en Gmail…');
+let bajando = false;
+async function baja(x){
+  const partes = []; let d = 0;
+  do{
+    const j = await gmPide('&id=' + encodeURIComponent(x.id) + '&d=' + d), bin = atob(j.datos), u = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    partes.push(u); d = j.sigue;
+  }while(d);
+  return new File(partes, x.nombre, {type: 'audio/mpeg'});
+}
+async function traeDrive(l){
+  if(bajando) return; bajando = true;
+  const b = $('gmBtn'); b.disabled = true; di('Mirando en Drive…');
   try{
-    const l = await gmNuevas(); let n = 0;
+    l = l || await gmNuevas(); let n = 0, mal = 0;
     for(const x of l){
-      di(`Bajando ${n+1} de ${l.length}: ${x.nombre}`);
-      const j = await gmPide('&id=' + encodeURIComponent(x.id)), bin = atob(j.datos), u = new Uint8Array(bin.length);
-      for(let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-      const r = await anade([new File([u], x.nombre, {type: 'audio/mpeg'})], 'gmail', x.id);
+      di(`Bajando ${n + mal + 1} de ${l.length}: ${limpio(x.nombre)}`);
+      let f; try{ f = await baja(x); }catch(e){ if(!navigator.onLine) throw e; mal++; continue; }
+      const r = await anade([f], 'drive', x.id);
       if(r.rep) pon('gm-quitadas', JSON.stringify([...quitadas(), x.id]));
       n += r.n;
     }
-    di(n ? (n === 1 ? 'Ha llegado 1 canción de Gmail.' : `Han llegado ${n} canciones de Gmail.`) : 'No hay canciones nuevas en Gmail. Mándate un correo con el asunto VicRadio y el mp3 dentro.');
-    b.textContent = 'Traer de Gmail';
-  }catch(e){ di(!navigator.onLine ? 'No hay internet. Prueba cuando tengas.' : e.name === 'QuotaExceededError' ? falla(e) : 'Gmail no contesta. Prueba otra vez en un rato.'); }
-  b.disabled = false;
-};
-function guion(k){ return `// VicRadio: entrega a la app los audios de la etiqueta VicRadio. Nada más.
-const CLAVE = '${k}';
-const ETIQUETA = 'VicRadio';
-const AUDIO = /\\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)$/i;
-
-function preparar() {
-  if (!GmailApp.getUserLabelByName(ETIQUETA)) GmailApp.createLabel(ETIQUETA);
+    di((n ? (n === 1 ? 'Ha llegado 1 canción de Drive.' : `Han llegado ${n} canciones de Drive.`) : mal ? '' : 'No hay canciones nuevas. Guarda los mp3 en la carpeta VicRadio de tu Drive.') + (mal ? (mal === 1 ? ' 1 no se ha podido bajar.' : ` ${mal} no se han podido bajar.`) : ''));
+    b.textContent = 'Traer de Drive';
+  }catch(e){ di(!navigator.onLine ? 'No hay internet. Prueba cuando tengas.' : e.name === 'QuotaExceededError' ? falla(e) : 'Drive no contesta. Prueba otra vez en un rato.'); }
+  b.disabled = false; bajando = false;
 }
+$('gmBtn').onclick = () => gmCfg() ? traeDrive() : hojaDrive();
+function guion(k){ return `// VicRadio: entrega a la app los audios de la carpeta VicRadio de Drive. Solo lee.
+const CLAVE = '${k}';
+const CARPETA = 'VicRadio';
+const AUDIO = /\\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)$/i;
+const TROZO = 6000000;
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.k !== CLAVE) return sale({ error: 'clave' });
-  preparar();
   const pistas = [];
-  GmailApp.search('has:attachment {label:' + ETIQUETA + ' (subject:' + ETIQUETA + ' from:me)}', 0, 60).forEach(function (h) {
-    h.getMessages().forEach(function (m) {
-      m.getAttachments({ includeInlineImages: false }).forEach(function (a, i) {
-        if (AUDIO.test(a.getName())) pistas.push({ id: m.getId() + '.' + i, nombre: a.getName(), a: a });
-      });
-    });
-  });
-  if (p.id) {
-    const x = pistas.filter(function (y) { return y.id === p.id; })[0];
-    return sale(x ? { datos: Utilities.base64Encode(x.a.getBytes()) } : { error: 'no está' });
-  }
-  return sale({ pistas: pistas.map(function (y) { return { id: y.id, nombre: y.nombre }; }) });
+  const raiz = DriveApp.searchFolders("title = '" + CARPETA + "' and 'me' in owners and trashed = false");
+  while (raiz.hasNext()) mira(raiz.next(), pistas, 0);
+  if (!p.id) return sale({ pistas: pistas.map(function (x) { return { id: x.getId(), nombre: x.getName() }; }) });
+  const f = pistas.filter(function (x) { return x.getId() === p.id; })[0];
+  if (!f) return sale({ error: 'no está' });
+  const b = f.getBlob().getBytes(), i = Number(p.d) || 0;
+  return sale({ datos: Utilities.base64Encode(b.slice(i, i + TROZO)), sigue: i + TROZO < b.length ? i + TROZO : 0 });
+}
+
+function mira(c, pistas, nivel) {
+  const fs = c.getFiles();
+  while (fs.hasNext()) { const f = fs.next(); if (AUDIO.test(f.getName()) || /^audio\\//.test(f.getMimeType())) pistas.push(f); }
+  const cs = c.getFolders();
+  while (nivel < 3 && cs.hasNext()) mira(cs.next(), pistas, nivel + 1);
 }
 
 function sale(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 `; }
-function hojaGmail(){
+function hojaDrive(){
   let k = lee('gm-clave'); if(!k){ k = [...crypto.getRandomValues(new Uint8Array(18))].map(x => x.toString(16).padStart(2,'0')).join(''); pon('gm-clave', k); }
   const o = document.createElement('div'); o.className = 'hoja'; o.id = 'hojaGm';
-  o.innerHTML = `<div role="dialog" aria-modal="true" aria-labelledby="gmT"><h2 id="gmT">Conectar con Gmail</h2>
-    <p>Se hace una sola vez, mejor en el ordenador. Después, los mp3 que te mandes con el asunto <strong>VicRadio</strong>, o que guardes en la etiqueta <strong>VicRadio</strong>, salen aquí.</p>
+  o.innerHTML = `<div role="dialog" aria-modal="true" aria-labelledby="gmT"><h2 id="gmT">Conectar con Google Drive</h2>
+    <p>Se hace una sola vez, mejor en el ordenador. Después, los mp3 que guardes en la carpeta <strong>VicRadio</strong> de tu Drive salen aquí.</p>
     <ol><li>Copia el programa y ábrelo en <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a>. Borra lo que haya, pega y guarda.</li>
     <li>Pulsa <strong>Implementar → Nueva implementación → Aplicación web</strong>. En «Ejecutar como», tú. En «Quién tiene acceso», cualquier persona.</li>
     <li>Da el permiso que pide Google y copia la dirección que acaba en <strong>/exec</strong>.</li><li>Pégala aquí abajo.</li></ol>
@@ -939,16 +951,16 @@ function hojaGmail(){
     const u = o.querySelector('#gmU').value.trim();
     if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){ a.textContent = 'Esa dirección no es. Tiene que empezar por https://script.google.com y acabar en /exec.'; return; }
     a.textContent = 'Probando…';
-    try{ await gmPide('', {u, k}); pon('gmail', JSON.stringify({u, k}));
-      const l = location.origin + location.pathname + '#gmail=' + btoa(JSON.stringify({u, k}));
+    try{ await gmPide('', {u, k}); pon('drive', JSON.stringify({u, k}));
+      const l = location.origin + location.pathname + '#drive=' + btoa(JSON.stringify({u, k}));
       a.textContent = 'Conectado. Para tenerlo en otro aparato, copia el enlace y ábrelo allí. No se lo pases a nadie.';
-      const b = o.querySelector('#gmOk'); b.textContent = 'Copiar enlace para el móvil'; b.onclick = () => navigator.clipboard.writeText(l).then(() => b.textContent = 'Copiado'); miraGmail();
+      const b = o.querySelector('#gmOk'); b.textContent = 'Copiar enlace para el móvil'; b.onclick = () => navigator.clipboard.writeText(l).then(() => b.textContent = 'Copiado'); miraDrive();
     }catch(e){ a.textContent = 'No contesta. Mira que en «Quién tiene acceso» ponga cualquier persona.'; }
   };
 }
 function gmEnlace(){                 // enlace privado para conectar el móvil
-  const m = location.hash.match(/^#gmail=(.+)$/); if(!m) return false;
-  try{ const c = JSON.parse(atob(decodeURIComponent(m[1]))); if(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.u) && /^[a-f0-9]{20,}$/.test(c.k)){ pon('gmail', JSON.stringify({u:c.u, k:c.k})); di('Gmail conectado. Ya puedes traer tus canciones.'); } }catch(e){}
+  const m = location.hash.match(/^#drive=(.+)$/); if(!m) return false;
+  try{ const c = JSON.parse(atob(decodeURIComponent(m[1]))); if(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.u) && /^[a-f0-9]{20,}$/.test(c.k)){ pon('drive', JSON.stringify({u:c.u, k:c.k})); di('Drive conectado. Guarda los mp3 en la carpeta VicRadio y pulsa «Traer de Drive».'); } }catch(e){}
   history.replaceState(null, '', location.pathname); return true;
 }
 
@@ -991,7 +1003,7 @@ hint.textContent = isIOS
 <script>
 // ===== Novedades (salen una sola vez en cada dispositivo) =====
 (function(){
-  var ID='2027-01-02', K='novedades-vicradio', ITEMS=["<b>Ahora también pone tu música.</b> En «Mi música» añades los mp3 del móvil o de Gmail, y el botón «Coche» pone los mandos en grande."];
+  var ID='2027-01-02-drive', K='novedades-vicradio', ITEMS=["<b>Ahora también pone tu música.</b> En «Mi música» añades los mp3 del móvil o de tu carpeta de Drive, y el botón «Coche» pone los mandos en grande."];
   function ver(){ try{ if(localStorage.getItem(K)===ID) return; }catch(e){ return; }
     var d=document.createElement('div');
     d.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:99999;padding:18px;font-family:inherit';
