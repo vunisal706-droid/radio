@@ -103,7 +103,7 @@
   .coche-btn{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:0;border-radius:14px;cursor:pointer;
     background:var(--ink);color:#fff;font-family:inherit;font-weight:700;font-size:15px;line-height:1}
   .coche-btn svg{width:22px;height:22px;fill:#fff}
-  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e4eaf6;border-radius:16px;padding:5px;margin-bottom:18px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#e4eaf6;border-radius:16px;padding:5px;margin-bottom:18px}
   .tabs button{min-height:48px;border:0;border-radius:12px;background:transparent;color:#45526e;font-family:inherit;font-weight:700;font-size:16px;line-height:1;cursor:pointer}
   .tabs button[aria-selected=true]{background:#fff;color:var(--accent);box-shadow:0 2px 8px rgba(21,44,84,.14)}
   button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -131,6 +131,24 @@
   .pista .del svg{width:22px;height:22px;fill:currentColor;vertical-align:middle}
   .vacio{padding:26px 20px;text-align:center;line-height:1.5;color:#45526e}
   .vacio strong{display:block;font-size:18px;color:var(--ink);margin-bottom:6px}
+  /* Buscar */
+  .caja{display:flex;gap:8px;margin-bottom:20px}
+  .caja input{flex:1;min-width:0;height:54px;padding:0 16px;border:1.5px solid #b9c7e4;border-radius:14px;background:#fff;font:inherit;font-size:17px;color:var(--ink)}
+  .caja .b2{flex:0 0 auto}
+  #buscar h2.tit{margin:0 2px 10px;font-size:20px;letter-spacing:-.01em}
+  #canciones{margin-bottom:10px}
+  #masCan[hidden]+.tit{margin-top:26px !important}
+  .can{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 14px;border-bottom:1px solid var(--line)}
+  .can:last-child{border-bottom:0}
+  .can .tx{flex:1;min-width:0;overflow-wrap:anywhere}.can small{display:block}.can b{overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;line-height:1.25}
+  .can b{font-size:16px;font-weight:600}.can small{font-size:13px;color:var(--muted);margin-top:2px}
+  .can a{flex:0 0 auto;min-height:44px;padding:0 11px;border-radius:12px;display:flex;align-items:center;font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid #d5def1;color:var(--ink);background:#fff}
+  .can a.yt{border-color:#f3b9b9;color:#b3141b}.can a.sp{border-color:#a9dcbd;color:#0c6b35}
+  .mas{width:100%;margin-bottom:26px}
+  .est{flex:0 0 44px;height:48px;margin-right:-8px;border:0;background:none;cursor:pointer;color:#8a96b0;padding:0}
+  .est svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+  .est[aria-pressed=true]{color:#b97500}.est[aria-pressed=true] svg{fill:#ffc53d}
+  .meta h2{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   /* Mandos nuevos del reproductor */
   .sk{width:44px;height:48px;flex:0 0 auto;border:0;background:none;cursor:pointer;padding:0;color:var(--ink)}
   .sk svg{width:28px;height:28px;fill:currentColor}
@@ -193,6 +211,7 @@
   <div class="tabs" role="tablist">
     <button role="tab" id="tRadio" aria-selected="true" aria-controls="list">Radio</button>
     <button role="tab" id="tMus" aria-selected="false" aria-controls="musica">Mi música</button>
+    <button role="tab" id="tBus" aria-selected="false" aria-controls="buscar">Buscar</button>
   </div>
 
   <div class="list" id="list" role="tabpanel" aria-labelledby="tRadio"></div>
@@ -206,6 +225,18 @@
     <p class="aviso" id="aviso" role="status"></p>
     <div class="filt" id="filt" hidden></div>
     <div class="pistas" id="pistas"></div>
+  </section>
+
+  <section id="buscar" role="tabpanel" aria-labelledby="tBus" hidden>
+    <form class="caja" id="fb"><input id="qb" type="search" enterkeyhint="search" autocomplete="off" placeholder="Canción o cantante" aria-label="Canción, cantante o emisora"><button class="b2 pri">Buscar</button></form>
+    <h2 class="tit" id="hCan">Lo que más se compra hoy</h2>
+    <p class="aviso" id="avCan" role="status">Las canciones se abren enteras en YouTube Music o en Spotify. Son gratis, con anuncios.</p>
+    <div class="pistas" id="canciones"></div>
+    <button class="b2 mas" id="masCan" hidden>Ver más canciones</button>
+    <h2 class="tit" id="hEmi">Emisoras</h2>
+    <div class="filt" id="estilos"></div>
+    <p class="aviso" id="avEmi" role="status"></p>
+    <div class="list" id="emis"></div>
   </section>
 
   <button class="install" id="installBtn">Instalar app en el móvil</button>
@@ -775,7 +806,7 @@ function finPista(){
 /* Siguiente o anterior: sirve para canciones y también para emisoras. */
 function salta(d){
   if(!current) return;
-  if(!current.pista){ const i = STATIONS.indexOf(current); select(STATIONS[(i + d + STATIONS.length) % STATIONS.length]); return; }
+  if(!current.pista){ const L = STATIONS.includes(current) ? STATIONS : halladas.includes(current) ? halladas : STATIONS, i = L.indexOf(current); select(L[(i + d + L.length) % L.length]); return; }
   if(d < 0 && audio.currentTime > 4){ audio.currentTime = 0; return; }
   if(!cola.length) haceCola(current.pista);
   const i = cola.indexOf(current.pista); pon('pos-' + current.pista.id, null); saltaGuardar = true;
@@ -819,10 +850,12 @@ pintaModos();
 
 /* ---------- pestañas ---------- */
 function pestana(m){
-  $('tRadio').setAttribute('aria-selected', !m); $('tMus').setAttribute('aria-selected', m);
-  listEl.hidden = m; $('musica').hidden = !m; $('hint').hidden = m; pon('pestana', m ? 'musica' : 'radio');
-  if(m) miraDrive();
+  const q = m === 'buscar' ? 'buscar' : m ? 'musica' : 'radio';
+  $('tRadio').setAttribute('aria-selected', q === 'radio'); $('tMus').setAttribute('aria-selected', q === 'musica'); $('tBus').setAttribute('aria-selected', q === 'buscar');
+  listEl.hidden = q !== 'radio'; $('musica').hidden = q !== 'musica'; $('buscar').hidden = q !== 'buscar'; $('hint').hidden = q !== 'radio'; pon('pestana', q);
+  if(q === 'musica') miraDrive(); if(q === 'buscar') abreBuscar();
 }
+$('tBus').onclick = () => pestana('buscar');
 $('tRadio').onclick = () => pestana(false); $('tMus').onclick = () => pestana(true);
 
 /* ---------- modo coche ---------- */
@@ -964,10 +997,94 @@ function gmEnlace(){                 // enlace privado para conectar el móvil
   history.replaceState(null, '', location.pathname); return true;
 }
 
+/* ---------- Buscar: canciones famosas y emisoras ----------
+   Las canciones no suenan aquí: se abren en YouTube Music o en Spotify.
+   Las emisoras salen de Radio Browser, un directorio libre y sin registro. */
+let halladas = [], canc = [], verCan = 6, buscarListo = false, nEmi = 0, nCan = 0;
+const COLORES = ['#1d5fd1','#a3195b','#0a7d34','#b3400a','#6b2fb3','#0b6f7d','#8a1c1c','#3b4a6b'];
+const ESTILOS = {Éxitos:['n','LOS40','Cadena 100','Europa FM','Hit FM','Cadena Dial','LOS40 Urban','Kiss FM','Mega Star'], 'Años 80 y 90':['t','80s','90s'], Latina:['t','reggaeton','latin'], Flamenco:['t','flamenco'], Rock:['t','rock'], Baile:['t','dance'], Infantil:['t','kids'], Clásica:['t','classical'], Noticias:['t','news']};
+async function rb(q){
+  const c = 'json/stations/search?hidebroken=true&is_https=true&order=clickcount&reverse=true&' + q;
+  for(const s of ['de1','nl1','at1','all']){ try{ const r = await fetch(`https://${s}.api.radio-browser.info/${c}`, {signal: AbortSignal.timeout ? AbortSignal.timeout(7000) : undefined}); if(r.ok) return await r.json(); }catch(e){} }
+  throw new Error('red');
+}
+function deRB(x){
+  const name = x.name.replace(/^[\s_#!]+/, '').replace(/\s+/g, ' ').trim(), id = 'rb-' + x.stationuuid;
+  const n = [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7), p = name.split(/[\s\-.]+/).filter(Boolean);
+  return {id, name, tag: [x.state, x.country === 'Spain' ? 'España' : x.country].filter(Boolean).join(' · ').slice(0, 60) || 'En directo', color: COLORES[n % COLORES.length], abbr: (p.length > 1 ? p.slice(0, 3).map(w => w[0]).join('') : name.slice(0, 3)).toUpperCase(), urls: [x.url_resolved || x.url]};
+}
+function unicas(l){
+  const v = new Set(); return l.filter(x => x && x.name && !x.hls && /^https:/.test(x.url_resolved || x.url || '')).filter(x => { const k = x.name.toLowerCase().replace(/[^a-z0-9ñáéíóú]/g, ''), u = x.url_resolved; if(v.has(k) || v.has(u)) return false; v.add(k); v.add(u); return true; }).map(deRB);
+}
+function favs(){ try{ return JSON.parse(lee('favs') || '[]'); }catch(e){ return []; } }
+const ESTRELLA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg>';
+function tarjeta(s){
+  const el = document.createElement('div'), f = favs().some(x => x.id === s.id);
+  el.className = 'station'; el.dataset.id = s.id; el.tabIndex = 0; el.setAttribute('role', 'button');
+  el.innerHTML = `<div class="badge" style="background:linear-gradient(135deg, ${s.color}, ${shade(s.color)})">${esc(s.abbr)}</div><div class="meta"><h2>${esc(s.name)}</h2><span>${esc(s.tag)}</span></div><div class="eq"><i></i><i></i><i></i><i></i></div><button class="est" aria-pressed="${f}" aria-label="Guardar ${esc(s.name)} en Radio">${ESTRELLA}</button>`;
+  const va = () => { select(STATIONS.find(x => x.id === s.id) || s); fetch('https://de1.api.radio-browser.info/json/url/' + s.id.slice(3)).catch(() => {}); };
+  el.onclick = e => { const b = e.target.closest('.est'); b ? estrella(s) : va(); };
+  el.onkeydown = e => { if(e.target === el && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); va(); } };
+  return el;
+}
+function estrella(s){
+  let l = favs(); const esta = l.some(x => x.id === s.id);
+  l = esta ? l.filter(x => x.id !== s.id) : [...l, s]; pon('favs', JSON.stringify(l)); pintaFavs();
+  document.querySelectorAll(`#emis .station[data-id="${s.id}"] .est`).forEach(b => b.setAttribute('aria-pressed', !esta));
+  if(!$('buscar').hidden) $('avEmi').textContent = esta ? `He quitado ${s.name} de Radio.` : `${s.name} ya está en la pestaña Radio.`;
+}
+function pintaFavs(){
+  listEl.querySelectorAll('.station[data-id^="rb-"]').forEach(e => e.remove());
+  for(let i = STATIONS.length - 1; i >= 0; i--) if(STATIONS[i].id.startsWith('rb-')) STATIONS.splice(i, 1);
+  favs().forEach(s => { s = current && current.id === s.id ? current : s; STATIONS.push(s); listEl.appendChild(tarjeta(s)); }); markActive();
+}
+async function emisoras(fn, tit){
+  const mio = ++nEmi; $('avEmi').textContent = 'Buscando emisoras…'; $('emis').innerHTML = ''; $('hEmi').textContent = tit || 'Emisoras';
+  try{
+    const l = unicas(await fn()).slice(0, 25); if(mio !== nEmi) return; halladas = l;
+    $('avEmi').textContent = l.length ? 'Toca una para oírla. Con la estrella la guardas en Radio.' : 'No hay ninguna emisora con ese nombre.';
+    l.forEach(s => $('emis').appendChild(tarjeta(s))); markActive();
+  }catch(e){ if(mio === nEmi) $('avEmi').textContent = navigator.onLine ? 'El buscador de emisoras no contesta. Prueba en un rato.' : 'No hay internet.'; }
+}
+function estilo(k){
+  $('estilos').innerHTML = Object.keys(ESTILOS).map(x => `<button type="button" data-k="${x}" aria-pressed="${x === k}">${x}</button>`).join('');
+  if(!k) return; const [m, ...v] = ESTILOS[k];
+  emisoras(async () => (await Promise.all(v.map(x => rb(m === 'n' ? `countrycode=ES&limit=3&name=${encodeURIComponent(x)}` : `countrycode=ES&limit=30&tagExact=true&tag=${encodeURIComponent(x)}`)))).flat());
+}
+$('estilos').onclick = e => { const b = e.target.closest('button'); if(b) estilo(b.dataset.k); };
+function pintaCan(){
+  $('canciones').hidden = !canc.length; $('masCan').hidden = canc.length <= verCan;
+  $('canciones').innerHTML = canc.slice(0, verCan).map(([t, a]) => { const q = encodeURIComponent(`${t} ${a}`), n = esc(t); return `<div class="can"><span class="tx"><b>${n}</b><small>${esc(a)}</small></span><a class="yt" target="_blank" rel="noopener" href="https://music.youtube.com/search?q=${q}" aria-label="${n} en YouTube Music">YouTube</a><a class="sp" target="_blank" rel="noopener" href="https://open.spotify.com/search/${q}" aria-label="${n} en Spotify">Spotify</a></div>`; }).join('');
+}
+$('masCan').onclick = () => { verCan += 20; pintaCan(); };
+// Al irse a otra app, la radio o la canción de aquí se para: si no, sonarían las dos.
+$('canciones').onclick = e => { if(e.target.closest('a') && current && wantPlay) pauseByUser(); };
+const AVCAN = $('avCan').textContent;
+async function canciones(q){
+  const mio = ++nCan; canc = []; verCan = 6; pintaCan(); $('hCan').textContent = q ? 'Canciones' : 'Lo que más se compra hoy'; $('avCan').textContent = 'Buscando canciones…';
+  try{
+    let l;
+    if(q) l = (await (await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&country=es&media=music&entity=song&limit=40`)).json()).results.map(x => [x.trackName, x.artistName]);
+    else l = (await (await fetch('https://itunes.apple.com/es/rss/topsongs/limit=50/json')).json()).feed.entry.map(x => [x['im:name'].label, x['im:artist'].label]);
+    if(mio !== nCan) return; const v = new Set(); canc = l.filter(([t, a]) => { const k = (t + a).toLowerCase(); return v.has(k) ? false : v.add(k); });
+    $('avCan').textContent = canc.length ? AVCAN : 'No encuentro esa canción. Prueba con el nombre del cantante.';
+  }catch(e){
+    if(mio !== nCan) return; canc = q ? [[q, 'Buscar esto']] : [];
+    $('avCan').textContent = navigator.onLine ? (q ? AVCAN : 'La lista de canciones no contesta. Puedes buscar arriba la que quieras.') : 'No hay internet.';
+  }
+  pintaCan();
+}
+$('fb').onsubmit = e => { e.preventDefault(); const q = $('qb').value.trim(); $('qb').blur();
+  if(!q){ canciones(); estilo('Éxitos'); return; }
+  canciones(q); estilo(); emisoras(async () => { const a = await rb(`countrycode=ES&limit=30&name=${encodeURIComponent(q)}`); return a.length > 4 ? a : [...a, ...await rb(`limit=30&name=${encodeURIComponent(q)}`)]; }, 'Emisoras con ese nombre'); };
+$('qb').addEventListener('search', () => { if(!$('qb').value) $('fb').requestSubmit(); });
+function abreBuscar(){ if(buscarListo) return; buscarListo = true; canciones(); estilo('Éxitos'); }
+pintaFavs();
+
 /* ---------- arranque ---------- */
 carga().then(() => {
   const q = new URLSearchParams(location.search), con = gmEnlace(), n = +q.get('nuevas');
-  pestana(con || q.has('musica') || (!q.has('coche') && lee('pestana') === 'musica'));
+  pestana(con || q.has('musica') ? true : !q.has('coche') && lee('pestana') !== 'radio' && lee('pestana') ? (lee('pestana') === 'musica' ? true : 'buscar') : false);
   if(q.has('nuevas')) di(n > 0 ? (n === 1 ? 'Añadida 1 canción.' : `Añadidas ${n} canciones.`) : 'No ha llegado ningún audio. Prueba con «Añadir del móvil».');
   if(location.search) history.replaceState(null, '', location.pathname);
   // Deja lista la última emisora o canción: con un toque sigue sonando.
@@ -1003,7 +1120,7 @@ hint.textContent = isIOS
 <script>
 // ===== Novedades (salen una sola vez en cada dispositivo) =====
 (function(){
-  var ID='2027-01-02-drive', K='novedades-vicradio', ITEMS=["<b>Ahora también pone tu música.</b> En «Mi música» añades los mp3 del móvil o de tu carpeta de Drive, y el botón «Coche» pone los mandos en grande."];
+  var ID='2027-01-02-buscar', K='novedades-vicradio', ITEMS=["<b>Nueva pestaña «Buscar».</b> Encuentra las canciones del momento y cientos de emisoras. Con la estrella guardas las que te gusten."];
   function ver(){ try{ if(localStorage.getItem(K)===ID) return; }catch(e){ return; }
     var d=document.createElement('div');
     d.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:99999;padding:18px;font-family:inherit';
