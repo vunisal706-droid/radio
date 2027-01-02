@@ -21,9 +21,14 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
+  /* Fondo: el logo muy suave, fijo, que se pierde hacia los bordes */
+  body::before{content:"";position:fixed;z-index:-1;left:50%;top:50%;width:max(118vw,92vh);height:max(118vw,92vh);transform:translate(-50%,-50%);
+    background:url(fondo.webp) center/cover no-repeat;opacity:.13;pointer-events:none;
+    -webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent 96%);mask-image:radial-gradient(closest-side,#000 35%,transparent 96%)}
+  html{background:var(--bg)}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg); color:var(--ink);
+    background:transparent; color:var(--ink);
     min-height:100vh; -webkit-tap-highlight-color:transparent;
     padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
   }
@@ -151,7 +156,7 @@
   .est[aria-pressed=true]{color:#b97500}.est[aria-pressed=true] svg{fill:#ffc53d}
   .meta h2{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   /* LOS40 */
-  .tele{position:sticky;top:0;z-index:10;margin:0 -18px 14px;padding:0 18px 12px;background:var(--bg)}
+  .tele{position:sticky;top:0;z-index:10;margin:0 -18px 14px;padding:0 18px 26px;background:linear-gradient(transparent,var(--bg) 14px,var(--bg) calc(100% - 26px),transparent)}
   .vid{aspect-ratio:16/9;min-height:200px;width:100%;border-radius:16px;overflow:hidden;background:#dfe7f6;box-shadow:var(--shadow)}
   .vid iframe{width:100%;height:100%;border:0;display:block}
   .y-man{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
@@ -1213,7 +1218,7 @@ hint.textContent = isIOS
 <script>
 // ===== Novedades (salen una sola vez en cada dispositivo) =====
 (function(){
-  var ID='2027-01-02-vicmusic', K='novedades-vicradio', ITEMS=["<b>Ahora se llama VicMusic</b>, con icono nuevo. Todo lo demás sigue igual."];
+  var ID='2027-01-02-fondo', K='novedades-vicradio', ITEMS=["<b>Ahora se llama VicMusic</b>, con icono nuevo y el logo de fondo, muy suave."];
   function ver(){ try{ if(localStorage.getItem(K)===ID) return; }catch(e){ return; }
     var d=document.createElement('div');
     d.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:99999;padding:18px;font-family:inherit';
