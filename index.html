@@ -252,7 +252,7 @@
     </div>
     <p class="aviso" id="avCua" role="status"></p>
     <div class="pistas" id="lcua" hidden></div>
-    <p class="fuente">Es la <a href="https://www.youtube.com/playlist?list=PLEo57GFTc6xam6YcDO5y8Q0VuVcdflzc-" target="_blank" rel="noopener">lista oficial de LOS40</a> en YouTube. Cambia sola cada semana. El orden no es el del ranking: los puestos están en <a href="https://los40.com/lista40/" target="_blank" rel="noopener">los40.com</a>. Con la pantalla apagada, YouTube se para.</p>
+    <p class="fuente">Es la <a href="https://www.youtube.com/playlist?list=PLEo57GFTc6xam6YcDO5y8Q0VuVcdflzc-" target="_blank" rel="noopener">lista oficial de LOS40</a> en YouTube. Cambia sola cada semana. El orden no es el del ranking: los puestos están en <a href="https://los40.com/lista40/" target="_blank" rel="noopener">los40.com</a>. Mientras suena, la pantalla se queda encendida. Si la apagas tú, YouTube se para y sigue al encenderla. Para oír música con la pantalla apagada, usa Radio o Mi música.</p>
   </section>
 
   <section id="buscar" role="tabpanel" aria-labelledby="tBus" hidden>
@@ -887,9 +887,16 @@ $('tBus').onclick = () => pestana('buscar'); $('tCua').onclick = () => pestana('
 $('tRadio').onclick = () => pestana(false); $('tMus').onclick = () => pestana(true);
 
 /* ---------- modo coche ---------- */
-let luz = null;
+let luz = null, quiereLuz = false, pidiendo = false;
 async function pantallaEncendida(si){
-  try{ if(si && !luz && 'wakeLock' in navigator){ luz = await navigator.wakeLock.request('screen'); luz.addEventListener('release', () => luz = null); } else if(!si && luz){ await luz.release(); luz = null; } }catch(e){}
+  quiereLuz = !!si; if(pidiendo || !('wakeLock' in navigator)) return; pidiendo = true;
+  try{
+    while(quiereLuz !== !!luz){
+      if(quiereLuz){ if(document.visibilityState !== 'visible') break; const l = await navigator.wakeLock.request('screen'); luz = l; l.addEventListener('release', () => { if(luz === l) luz = null; }); }
+      else { const l = luz; luz = null; await l.release(); }
+    }
+  }catch(e){}
+  pidiendo = false;
 }
 function coche(si){ if(si) paraYT(); $('coche').hidden = !si; pantallaEncendida(si); pintaCoche(); if(si) $('cPlay').focus({preventScroll:true}); else $('cocheBtn').focus({preventScroll:true}); }
 function pintaCoche(d, spin){
@@ -903,7 +910,12 @@ function pintaCoche(d, spin){
 }
 $('cocheBtn').onclick = () => coche(true); $('cSal').onclick = () => coche(false);
 addEventListener('keydown', e => { if(e.key === 'Escape'){ if(!$('hojaGm')) coche(false); else $('hojaGm').remove(); } });
-document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && !$('coche').hidden) pantallaEncendida(true); });
+document.addEventListener('visibilitychange', () => { 
+  // YouTube se para al apagar la pantalla: al volver, sigue donde estaba.
+  if(document.visibilityState !== 'visible'){ sonabaY = ySuena; return; }
+  if(quiereLuz || !$('coche').hidden) pantallaEncendida(true);
+  if(sonabaY && ytListo && !$('cuarenta').hidden && $('coche').hidden) yt.playVideo(); sonabaY = false;
+});
 $('cPlay').onclick = () => current ? playBtn.click() : $('cRadio').click();
 $('cRadio').onclick = () => { if(current && !current.pista) return; select(STATIONS.find(s => s.id === lee('emisora')) || STATIONS[0]); };
 $('cMus').onclick = () => {
@@ -1112,7 +1124,7 @@ pintaFavs();
 /* ---------- LOS40: su lista oficial, con el reproductor de YouTube ----------
    YouTube pide que el vídeo esté a la vista: al cambiar de pestaña se para. */
 const LISTA40 = 'PLEo57GFTc6xam6YcDO5y8Q0VuVcdflzc-';
-let yt = null, ytListo = false, c40 = [], iY = -1, ySuena = false, yFallos = 0, cuaPedida = false;
+let yt = null, ytListo = false, c40 = [], iY = -1, ySuena = false, sonabaY = false, yFallos = 0, cuaPedida = false;
 function paraYT(){ if(yt && ytListo && ySuena) yt.pauseVideo(); }
 function barraYT(){ document.body.classList.toggle('cua', !$('cuarenta').hidden && !(wantPlay && !userPaused)); }
 function pintaCua(){
@@ -1146,7 +1158,7 @@ async function abreCua(){
         if(e.data === 1){ yFallos = 0; if(current && wantPlay) pauseByUser(); if(iY < 0){ const id = (yt.getVideoData() || {}).video_id, k = c40.findIndex(v => v.id === id); if(k >= 0){ iY = k; pintaCua(); } } }
         if(e.data === 0) ponY(iY + 1);
         $('yPlay').querySelector('path').setAttribute('d', ySuena ? ICON_PAUSE : ICON_PLAY);
-        if(!$('cuarenta').hidden) pantallaEncendida(ySuena); barraYT();
+        if(ySuena) pantallaEncendida(true); else if(e.data === 2) pantallaEncendida(!$('coche').hidden); barraYT();
       },
       onError: () => { if(c40[iY]) c40[iY].no = true; pintaCua(); if(++yFallos < 6) ponY(iY + 1); else $('avCua').textContent = 'YouTube no deja abrir estas canciones aquí.'; }
     }});
@@ -1201,7 +1213,7 @@ hint.textContent = isIOS
 <script>
 // ===== Novedades (salen una sola vez en cada dispositivo) =====
 (function(){
-  var ID='2027-01-02-los40', K='novedades-vicradio', ITEMS=["<b>Nueva pestaña «LOS40».</b> Las canciones de su lista oficial, enteras y dentro de la app."];
+  var ID='2027-01-02-pantalla', K='novedades-vicradio', ITEMS=["<b>LOS40:</b> mientras suena, la pantalla no se apaga sola. Si la apagas tú, la canción sigue al encenderla."];
   function ver(){ try{ if(localStorage.getItem(K)===ID) return; }catch(e){ return; }
     var d=document.createElement('div');
     d.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:99999;padding:18px;font-family:inherit';
